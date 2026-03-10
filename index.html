@@ -4,31 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>King Son AI PilotHub</title>
-
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
   <script src="https://unpkg.com/lucide@0.469.0"></script>
-
   <style>
     :root {
-      --bg: #f3f6f8;
-      --panel: #ffffff;
       --line: #d8e0e8;
       --text: #0f172a;
       --body: #334155;
-      --muted: #64748b;
-      --brand: #0f172a;
-      --blue: #0f4c81;
-      --teal: #0f766e;
-      --green: #166534;
-      --amber: #92400e;
-      --purple: #6d28d9;
     }
-
     * { box-sizing: border-box; }
-
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -38,29 +26,21 @@
         radial-gradient(circle at 100% 0%, rgba(15, 76, 129, 0.10), transparent 28%),
         linear-gradient(180deg, #f8fbfc 0%, #f3f6f8 100%);
     }
-
-    .shell {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
+    .shell { max-width: 1440px; margin: 0 auto; padding: 24px; }
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.9);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(203,213,225,0.72);
     }
-
     .panel {
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 28px;
       box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
     }
-
     .chip {
       border-radius: 999px;
       border: 1px solid #cbd5e1;
@@ -71,19 +51,12 @@
       font-weight: 800;
       cursor: pointer;
       transition: .2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
-
-    .chip:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-    }
-
-    .chip-active {
-      background: #0f172a;
-      color: #fff;
-      border-color: #0f172a;
-    }
-
+    .chip:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    .chip-active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .tag {
       display: inline-block;
       padding: 8px 12px;
@@ -93,7 +66,6 @@
       font-size: 13px;
       font-weight: 800;
     }
-
     .field {
       width: 100%;
       border-radius: 18px;
@@ -104,12 +76,6 @@
       background: #fff;
       outline: none;
     }
-
-    .field:focus {
-      border-color: #0f4c81;
-      box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.10);
-    }
-
     .btn-dark {
       border: none;
       border-radius: 18px;
@@ -120,13 +86,12 @@
       font-size: 15px;
       cursor: pointer;
       transition: .2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-
-    .btn-dark:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
-    }
-
+    .btn-dark:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(15,23,42,0.16); }
     .btn-light {
       border: 1px solid rgba(255,255,255,0.22);
       border-radius: 18px;
@@ -136,56 +101,26 @@
       font-weight: 800;
       font-size: 15px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-
-    .grid-hero {
+    .grid-hero, .grid-3, .grid-2, .grid-main, .grid-cabinets, .grid-steps, .grid-metrics {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
       gap: 24px;
     }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-    }
-
-    .grid-cabinets {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .grid-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .grid-steps {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-    }
-
+    .grid-hero { grid-template-columns: 1.12fr 0.88fr; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-main { grid-template-columns: 1.15fr 0.85fr; }
+    .grid-cabinets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .grid-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    section.anchor { scroll-margin-top: 110px; }
     @media (max-width: 1100px) {
-      .grid-hero, .grid-3, .grid-2, .grid-main, .grid-cabinets, .grid-steps {
-        grid-template-columns: 1fr;
-      }
+      .grid-hero, .grid-3, .grid-2, .grid-main, .grid-cabinets, .grid-steps { grid-template-columns: 1fr; }
     }
-
     @media (max-width: 700px) {
       .shell { padding: 16px; }
       .grid-metrics { grid-template-columns: 1fr; }
@@ -202,59 +137,30 @@
       acc[name] = ({ color = "currentColor", size = 24, strokeWidth = 2, className = "", ...props }) => {
         const iconData = lucide.icons[name];
         if (!iconData || !Array.isArray(iconData)) return null;
-        const tag = iconData[0];
-        const attrs = iconData[1];
-        const children = iconData[2];
-
-        const renderChild = (child, i) => {
-          if (!Array.isArray(child)) return null;
-          return React.createElement(
-            child[0],
-            { ...child[1], key: i },
-            Array.isArray(child[2]) ? child[2].map(renderChild) : null
-          );
-        };
-
+        const [tag, attrs, children] = iconData;
+        const renderChild = (child, i) =>
+          !Array.isArray(child)
+            ? null
+            : React.createElement(
+                child[0],
+                { ...child[1], key: i },
+                Array.isArray(child[2]) ? child[2].map(renderChild) : null
+              );
         return React.createElement(
           tag || "svg",
           { ...attrs, width: size, height: size, stroke: color, strokeWidth, className: `lucide-${name} ${className}`, ...props },
           Array.isArray(children) ? children.map(renderChild) : null
         );
       };
-
       const pascalCase = name.replace(/(^\w|-\w)/g, (part) => part.replace("-", "").toUpperCase());
       acc[pascalCase] = acc[name];
       return acc;
     }, {});
 
     const {
-      Globe,
-      Sparkles,
-      Fish,
-      Leaf,
-      Beef,
-      ChevronRight,
-      Network,
-      LayoutDashboard,
-      ClipboardList,
-      Thermometer,
-      FileText,
-      Boxes,
-      ScanLine,
-      Snowflake,
-      Droplets,
-      ShieldAlert,
-      Bot,
-      Wifi,
-      AlertTriangle,
-      CheckCircle2,
-      CircleDashed,
-      FlaskConical,
-      BarChart3,
-      ArrowRight,
-      Save,
-      Building2,
-      PackageOpen
+      Globe, Sparkles, Fish, Leaf, Beef, ChevronRight, Building2, Boxes, ClipboardList,
+      ScanLine, Snowflake, Thermometer, Droplets, ShieldAlert, Bot, AlertTriangle,
+      CheckCircle2, CircleDashed, FlaskConical, BarChart3, FileText, ArrowRight, Save, Wifi
     } = LucideIcons;
 
     const translations = {
@@ -265,125 +171,192 @@
         subtitle: "整合設備監控、IFP 試點、品質數據與 AI 報告的食品科技平台",
         nav: {
           overview: "總覽",
-          pilot: "試點中心",
+          solutions: "產業方案",
+          pilot: "試點導入",
           evidence: "驗證與 AI 報告"
         },
-        overview: {
-          heroEyebrow: "IFP AI Platform for Premium Food Value Chains",
-          heroTitle: "讓 KING SON IFP 設備成為食品價值鏈的 AI 數據節點",
-          heroSubtitle: "以多櫃試點群組為核心，串連海鮮、蔬果與牛肉三大產業解決方案，整合批次建檔、品質判讀、IFP 參考值、動態定價與 GPT 報告輸出。",
-          primary: "Explore Solutions",
-          secondary: "Open Pilot Center",
-          stat1: "3 大產業模組",
-          stat2: "Multi-Cabinet Pilot Cluster",
-          stat3: "Evidence-based AI",
-          stat4: "繁中 / 英文切換",
-          sectionTitle: "三大產業解決方案",
-          sectionSubtitle: "平台不是單純的設備監控頁，而是依不同食材類型與商業模式建立解決方案模組。",
-          previewTitle: "平台核心模組預覽",
-          previewSubtitle: "由總覽、試點中心與驗證報告共同構成對內對外都可使用的平台骨架。"
+        hero: {
+          eyebrow: "IFP AI Platform for Premium Food Value Chains",
+          title: "以 IFP 精準控溫與 AI 數據平台，打造海鮮、蔬果與牛肉的高價值試點方案",
+          subtitle:
+            "慶聲 AI 試點平台整合設備監控、IFP 試點、品質數據、商業分析與 AI 報告，協助客戶從保存管理走向價值提升、貨架期延長與高端市場應用。",
+          primary: "查看產業方案",
+          secondary: "查看試點導入方式",
+          stats: ["海鮮 / 蔬果 / 牛肉", "Multi-Cabinet Pilot Cluster", "驗證成果支撐", "繁中 / 英文雙語"]
         },
-        industries: {
+        solutionsTitle: "產業方案",
+        solutionsSubtitle: "依不同食材與商業應用，提供可導入、可驗證、可放大的試點模式。",
+        solutions: {
           seafood: {
-            title: "Seafood 4.0 高端盒裝海鮮",
-            desc: "以 IFP Superchilling 為核心，串接海鮮加工、盒裝零售、貨架期延長、鮮度風險管理與高端定價策略。",
-            tags: ["IFP 參考值", "海鮮批次建檔", "鮮度風險", "Premium 定價"]
+            title: "Seafood 4.0 高端盒裝海鮮方案",
+            desc: "針對海鮮加工、盒裝零售與高端通路應用，結合 IFP Superchilling、批次追蹤、鮮度風險管理與價值提升策略。",
+            tags: ["IFP 參考值", "批次追蹤", "Shelf life 延長", "高端盒裝市場"],
+            cta: "查看海鮮方案"
           },
           produce: {
-            title: "Produce AI Bridge 蔬果 AI 串接",
-            desc: "串連 Neolithics、OneThird AI 等檢測夥伴，將品質檢測結果轉為保存條件、貨架期與通路分配建議。",
-            tags: ["AI 檢測串接", "冷害/凍害風險", "Shelf-life routing", "通路建議"]
+            title: "Produce AI Bridge 蔬果 AI 串接方案",
+            desc: "串連蔬果檢測夥伴與保存管理流程，將品質檢測結果轉化為保存條件、貨架期管理與通路分配建議。",
+            tags: ["AI 品質檢測", "冷害 / 凍害風險", "Shelf-life Routing", "通路分級建議"],
+            cta: "查看蔬果 AI 串接方案"
           },
           beef: {
-            title: "Beef Aging Lab 牛肉熟成與嫩化",
-            desc: "把熟成、嫩化、部位升值與精品零售流程，轉化成可追蹤、可定價、可輸出報告的 AI 模組。",
-            tags: ["49 天驗證", "熟成模式", "價值提升", "商業轉化"]
+            title: "Beef Aging & Tenderization 牛肉熟成與嫩化方案",
+            desc: "以牛肉熟成與硬質部位嫩化為核心，建立從條件設定、品質追蹤到價值提升與高端零售應用的完整試點模式。",
+            tags: ["49 天驗證", "熟成 / 嫩化", "價值提升", "精品零售應用"],
+            cta: "查看牛肉方案"
           }
         },
+        produce: {
+          eyebrow: "Produce AI Bridge",
+          title: "從 AI 檢測，到保存條件，到設備執行",
+          subtitle: "將蔬果品質檢測結果轉化為保存條件、設備執行與通路決策，建立從檢測到保存再到出貨的完整試點流程。",
+          buttons: ["查看導入流程", "查看保存條件建議"],
+          painTitle: "蔬果客戶常見問題",
+          painSubtitle: "蔬果檢測、保存與通路決策常常分散在不同系統，無法形成一致的操作流程。",
+          pains: [
+            "檢測結果與實際保存條件沒有連動",
+            "知道品質差異，但不知道該如何分流出貨",
+            "冷害 / 凍害風險缺乏設備端執行邏輯",
+            "貨架期判讀與通路配置無法形成標準流程"
+          ],
+          coreTitle: "方案核心",
+          coreSubtitle: "Produce AI Bridge 串連檢測 AI、保存條件與 KING SON 設備執行層。",
+          cores: [
+            ["品質檢測輸入", "串接 AI 檢測結果，如熟度、內部品質、瑕疵風險、預估 shelf life。"],
+            ["保存條件建議", "依品項、成熟度、冷害風險與通路需求，提供建議溫度、濕度與保存策略。"],
+            ["設備與 IoT 執行", "將保存建議對應到 KING SON 多櫃試點配置與 IoT 監測，追蹤條件是否穩定執行。"]
+          ],
+          flowTitle: "導入流程",
+          flowSubtitle: "從品質檢測到設備執行，再到通路與貨架期管理，形成完整導入流程。",
+          flow: ["取得檢測資料", "判讀冷害 / 保存風險", "產生建議保存條件", "配置至設備 / 多櫃試點群組", "輸出貨架期與通路建議"],
+          recTitle: "保存條件建議",
+          recSubtitle: "平台不以單一固定值處理所有蔬果，而是依品項特性、冷害風險與預估 shelf life 提供差異化保存條件。",
+          recTags: ["品項", "成熟度等級", "冷害敏感度", "建議溫度", "建議濕度", "建議保存天數", "建議通路"],
+          iotTitle: "設備與 IoT 連動",
+          iotSubtitle: "Produce AI Bridge 的目的，不只是顯示檢測結果，而是把建議條件真正帶入設備執行與監控流程。",
+          iotItems: ["多櫃試點配置", "櫃體溫濕度監控", "異常提醒與批次追蹤"],
+          outputTitle: "商業輸出",
+          outputs: ["延長可銷售時間", "降低報廢與退貨風險", "提升分級與通路配置效率", "支持高端零售、流通與出口應用"],
+          forTitle: "適用客戶",
+          forItems: ["蔬果檢測技術夥伴", "果品流通與分級中心", "零售通路與高端超市", "出口導向蔬果供應鏈"]
+        },
+        seafood: {
+          eyebrow: "Seafood 4.0",
+          title: "Seafood 4.0 高端盒裝海鮮方案",
+          subtitle: "以 IFP Superchilling 為核心，串連海鮮加工、盒裝零售、鮮度風險管理、貨架期延長與高端市場定價，建立從保存到銷售的可驗證試點流程。",
+          buttons: ["查看導入流程", "查看驗證成果"],
+          painTitle: "海鮮客戶常見問題",
+          painSubtitle: "海鮮保存管理常面臨 shelf life 短、報廢高、品質波動大與高端盒裝價值難以標準化的問題。",
+          pains: [
+            "鮮度與 shelf life 難以穩定延長",
+            "高價值盒裝海鮮缺乏標準保存與追蹤機制",
+            "批次、設備、品質資料無法整合",
+            "報廢與通路損耗壓縮了 premium pricing 空間"
+          ],
+          coreTitle: "方案核心",
+          coreSubtitle: "Seafood 4.0 不是單一冷藏設備，而是海鮮保存、監控與商業轉化的整合方案。",
+          cores: [
+            ["IFP Superchilling", "依海鮮品項與 IFP 邏輯設計保存條件，在品質穩定與冰晶控制之間取得平衡。"],
+            ["批次與鮮度管理", "以 QR 建檔、批次追蹤、鮮度風險與 shelf life 監測建立可追溯保存流程。"],
+            ["高端市場轉化", "將保存條件、品質狀態與可銷售時間轉化為盒裝零售、出口與 premium pricing 的商業策略。"]
+          ],
+          flowTitle: "導入流程",
+          flowSubtitle: "從海鮮批次建檔到保存條件執行，再到 shelf life 與出貨決策，形成完整導入流程。",
+          flow: ["批次建檔", "估算 IFP 與設定條件", "配置設備 / 多櫃試點", "監控鮮度與 shelf life", "輸出出貨與定價建議"],
+          resultTitle: "驗證成果",
+          resultSubtitle: "Seafood 4.0 方案可對應 shelf life 延長、waste reduction 與高端盒裝市場的驗證目標。",
+          resultTags: ["Shelf life 延長 20–30%", "Waste 降低最高 15%", "Premium case-ready seafood", "IFP Precision Control"],
+          iotTitle: "設備與 IoT 連動",
+          iotSubtitle: "將海鮮保存條件對應到 KING SON 多櫃試點配置與 IoT 監測，追蹤實際溫濕度、異常告警與批次狀態。",
+          iotItems: ["海鮮批次 QR 建檔", "櫃體溫濕度監控", "異常提醒與鮮度追蹤"],
+          outputTitle: "商業輸出",
+          outputs: ["延長可銷售時間", "降低損耗與報廢", "支持高端盒裝與 premium pricing", "提升出口與零售通路應用彈性"],
+          forTitle: "適用客戶",
+          forItems: ["海鮮加工廠", "盒裝海鮮品牌", "高端零售與超市通路", "出口導向海鮮供應鏈"]
+        },
+        beef: {
+          eyebrow: "Beef Aging & Tenderization",
+          title: "Beef Aging & Tenderization 牛肉熟成與嫩化方案",
+          subtitle: "以牛肉熟成與硬質部位嫩化為核心，結合 IFP 控溫、品質追蹤、價值提升與高端零售應用，建立可驗證、可定價、可複製的試點模式。",
+          buttons: ["查看導入流程", "查看驗證成果"],
+          painTitle: "牛肉客戶常見問題",
+          painSubtitle: "牛肉熟成與嫩化常面臨條件不標準、品質波動大、部位價值低與高端零售應用難以複製的問題。",
+          pains: [
+            "硬質部位價值低，缺乏穩定升值模式",
+            "熟成條件與品質表現難以標準化",
+            "熟成成果缺乏可追蹤的數據與報告",
+            "定價提升與高端通路應用缺少量化依據"
+          ],
+          coreTitle: "方案核心",
+          coreSubtitle: "Beef Aging & Tenderization 以驗證數據與商業轉化為核心，將熟成與嫩化流程轉化成可導入方案。",
+          cores: [
+            ["熟成 / 嫩化條件設計", "依部位特性、目標用途與 IFP 邏輯，建立嫩化、濕熟成或乾熟成的條件設計。"],
+            ["品質與風味追蹤", "結合剪切力、感官品評、熟成天數與風味變化，建立可追蹤的品質演變曲線。"],
+            ["價值提升與高端零售", "將熟成與嫩化成果轉化為更高單價、更長銷售窗口與更清楚的 premium retail 定位。"]
+          ],
+          flowTitle: "導入流程",
+          flowSubtitle: "從部位選擇、條件設定到熟成監控與價值輸出，形成完整試點流程。",
+          flow: ["選擇部位與用途", "設定熟成 / 嫩化條件", "配置設備 / 多櫃試點", "追蹤品質與風味變化", "輸出定價與通路建議"],
+          resultTitle: "驗證成果",
+          resultSubtitle: "Beef Aging & Tenderization 方案已建立可支撐高端零售與價值提升的實驗基礎。",
+          resultTags: ["49 天濕熟成驗證", "-1.9°C ±0.3°C", "Day 35–49 價值高峰", "動態定價至 $20–22/lb"],
+          iotTitle: "品質與資料追蹤",
+          iotSubtitle: "透過批次建檔、品質指標、熟成天數與 AI 報告輸出，讓熟成與嫩化成果更容易被驗證與複製。",
+          iotItems: ["批次與部位追蹤", "剪切力與感官品評", "熟成曲線與報告輸出"],
+          outputTitle: "商業輸出",
+          outputs: ["提升低價部位價值", "支持精品零售與高端餐飲應用", "形成更高單價與 premium 定位", "建立可複製的熟成與嫩化模型"],
+          forTitle: "適用客戶",
+          forItems: ["牛肉進口商與加工業者", "熟成肉專業品牌", "高端零售與精品肉舖", "餐飲與高端餐廳供應鏈"]
+        },
         pilot: {
-          heroEyebrow: "Multi-Cabinet Pilot Center",
-          heroTitle: "以多櫃試點群組管理不同食材類別與試點條件",
-          heroSubtitle: "單台四門玻璃設備屬於單一櫃體控制條件，不代表四個獨立溫區。若需多條件試點，建議以多櫃組合形成 Pilot Cluster，分別配置海鮮、蔬果、牛肉與驗證組。",
-          categories: {
-            seafood: "魚肉海鮮",
-            produce: "蔬果",
-            beef: "牛肉",
-            other: "其他肉類"
-          },
+          title: "試點導入方式",
+          subtitle: "依客戶試點規模與驗證需求，可採單櫃導入、多櫃試點群組，或驗證組 / 對照組配置。四門玻璃設備屬於單一櫃體控制條件，若需多條件試點，建議採多櫃配置。",
+          categories: { seafood: "魚肉海鮮", produce: "蔬果", beef: "牛肉", other: "其他肉類" },
           cabinetsTitle: "Cabinet Assignment",
-          status: "狀態",
-          item: "品項",
-          mode: "試點模式",
-          target: "設定值",
-          risk: "風險",
-          setupTitle: "Batch Setup",
-          batch: "批次編號",
-          qr: "QR Code",
-          category: "食材類別",
-          itemLabel: "品項",
-          packaging: "包裝方式",
-          destination: "目的地 / 通路",
-          save: "建立試點批次",
-          aiTitle: "AI Recommendation",
-          estimatedIFP: "估計 IFP",
-          recommendedMode: "建議模式",
-          recommendedTemp: "建議溫度",
-          recommendedHumidity: "建議濕度",
-          iceRatio: "預估冰晶比例",
-          pilotDays: "建議試點天數",
-          summary: "AI 摘要",
-          flowTitle: "Pilot Workflow",
-          s1: "Batch Setup",
-          s2: "Cabinet Assignment",
-          s3: "Daily Inspection",
-          s4: "Observation",
-          s5: "AI Report",
-          clusterTitle: "Pilot Cluster Context"
+          labels: {
+            status: "狀態",
+            item: "品項",
+            mode: "試點模式",
+            target: "設定值",
+            risk: "風險",
+            batch: "批次編號",
+            qr: "QR Code",
+            category: "食材類別",
+            itemLabel: "品項",
+            packaging: "包裝方式",
+            destination: "目的地 / 通路",
+            save: "建立試點批次",
+            estimatedIFP: "估計 IFP",
+            recommendedMode: "建議模式",
+            recommendedTemp: "建議溫度",
+            recommendedHumidity: "建議濕度",
+            iceRatio: "預估冰晶比例",
+            pilotDays: "建議試點天數",
+            summary: "AI 摘要"
+          },
+          flowTitle: "試點流程",
+          flow: ["批次建立", "櫃體配置", "每日巡檢", "定期觀測", "AI 報告"],
+          context: "Pilot Cluster Context"
         },
         evidence: {
-          heroEyebrow: "Evidence & AI Reports",
-          heroTitle: "用實驗證據、商業效益與 GPT 報告，讓平台不只像概念頁",
-          heroSubtitle: "把牛肉 49 天濕熟成、Seafood Strategic Alliance、IFP 精準控制條件與 AI 生成報告整合成同一個對內對外都能使用的證據頁。",
-          title: "核心驗證模組",
-          subtitle: "以真實測試條件、可量化數據與商業效益作為平台可信度基礎。",
-          beefTitle: "Beef 49-Day Retail Validation",
-          beefDesc: "牛肉濕熟成測試條件為 -1.9°C ±0.3°C、±5% RH，價值高峰集中在 Day 35–49，可支撐 premium retail 與高價值部位轉化。",
-          seafoodTitle: "Seafood Strategic Alliance 2026",
-          seafoodDesc: "海鮮聯盟模型聚焦 case-ready premium seafood、加工端與零售端數據串接、shelf-life 延長與 waste reduction。",
-          ifpTitle: "IFP Precision Control Logic",
-          ifpDesc: "平台差異化核心在於依食材類別估算 IFP，並結合 cabinet-level setpoint、humidity control 與風險提示。",
-          metricsTitle: "商業效益摘要",
-          m1: "49 天濕熟成驗證",
-          m2: "Day 35–49 價值高峰",
-          m3: "Shelf life 延長 20–30%",
-          m4: "Waste 降低最高 15%",
-          m5: "動態定價至 $20–22/lb",
-          m6: "IFP 控溫 ±0.3°C",
+          title: "驗證與 AI 報告",
+          subtitle: "以可量化條件、實驗數據與商業結果，支持客戶導入決策。",
+          cards: [
+            ["49 天牛肉濕熟成驗證", "測試條件為 -1.9°C ±0.3°C、±5% RH，價值高峰集中於 Day 35–49。", "-1.9°C ±0.3°C"],
+            ["Seafood 4.0 海鮮策略應用", "聚焦 premium case-ready seafood，建立 shelf life 延長與 waste reduction 的應用模型。", "20–30% Shelf life"],
+            ["IFP 精準控制邏輯", "依食材類別估算 IFP，並結合櫃級條件設定與 AI 報告輸出支援試點設計。", "Cabinet-level Logic"]
+          ],
+          impactTitle: "商業效益摘要",
+          impact: ["49 天濕熟成驗證", "Day 35–49 價值高峰", "Shelf life 延長 20–30%", "Waste 降低最高 15%", "動態定價至 $20–22/lb", "IFP 控溫 ±0.3°C"],
           reportTitle: "AI 報告輸出",
-          reportSubtitle: "同一組資料可轉成營運摘要、客戶報告與研發規格，並支援繁中 / 英文切換。",
-          reportMode: "輸出模式",
-          summaryMode: "營運摘要",
-          clientMode: "客戶報告",
-          rdMode: "研發規格",
-          generate: "產生報告",
-          placeholder: "按下按鈕後，這裡會顯示整合後的 GPT 報告內容。"
+          reportSubtitle: "將設備條件、批次資料、品質數據與試點邏輯整合為可讀、可提案、可追蹤的輸出結果。",
+          modes: { summary: "營運摘要", client: "客戶報告", rd: "研發規格" },
+          button: "產生報告",
+          placeholder: "按下按鈕後，這裡會顯示整合後的 GPT 報告內容。",
+          forTitle: "適用客戶",
+          forItems: ["海鮮加工與盒裝品牌", "蔬果檢測與流通業者", "牛肉熟成與高端零售", "跨國試點與通路驗證專案"]
         },
-        previewCards: {
-          p1: "Solution-led Overview",
-          p1d: "先講產業方案、再講平台模組，建立高階提案感。",
-          p2: "Multi-Cabinet Pilot Center",
-          p2d: "以多櫃試點群組而非單機四門誤解，建立正確設備邏輯。",
-          p3: "Evidence-backed Reports",
-          p3d: "用驗證數據與 GPT 模組把平台拉到可對客戶說明的層級。"
-        },
-        status: {
-          active: "監控中",
-          warning: "注意中",
-          pending: "待設定",
-          low: "低",
-          medium: "中",
-          high: "高"
-        }
+        status: { active: "監控中", warning: "注意中", pending: "待設定", low: "低", medium: "中" }
       },
       en: {
         brand: "King Son AI PilotHub",
@@ -392,125 +365,192 @@
         subtitle: "A food-tech platform integrating device monitoring, IFP pilots, quality intelligence, and AI reporting",
         nav: {
           overview: "Overview",
-          pilot: "Pilot Center",
+          solutions: "Solutions",
+          pilot: "Pilot Deployment",
           evidence: "Evidence & AI Reports"
         },
-        overview: {
-          heroEyebrow: "IFP AI Platform for Premium Food Value Chains",
-          heroTitle: "Turn KING SON IFP equipment into AI data nodes for the food value chain",
-          heroSubtitle: "Built around a multi-cabinet pilot cluster, the platform connects seafood, produce, and beef solution modules with batch registration, quality insight, IFP references, dynamic pricing, and GPT-based reporting.",
-          primary: "Explore Solutions",
-          secondary: "Open Pilot Center",
-          stat1: "3 Industry Modules",
-          stat2: "Multi-Cabinet Pilot Cluster",
-          stat3: "Evidence-based AI",
-          stat4: "Bilingual Experience",
-          sectionTitle: "Three Industry Solution Modules",
-          sectionSubtitle: "This is not just a device monitoring page. It is structured as solution modules based on ingredient logic and business use cases.",
-          previewTitle: "Platform Core Module Preview",
-          previewSubtitle: "The platform combines an overview layer, a pilot control layer, and an evidence-backed reporting layer."
+        hero: {
+          eyebrow: "IFP AI Platform for Premium Food Value Chains",
+          title: "Turn IFP precision control and AI data into premium pilot programs for seafood, produce, and beef",
+          subtitle:
+            "King Son AI PilotHub integrates device monitoring, IFP pilots, quality intelligence, commercial analysis, and AI reporting to help customers move from preservation control to value creation, shelf-life extension, and premium market applications.",
+          primary: "Explore Industry Solutions",
+          secondary: "View Pilot Deployment",
+          stats: ["Seafood / Produce / Beef", "Multi-Cabinet Pilot Cluster", "Validated Results", "Bilingual Platform"]
         },
-        industries: {
+        solutionsTitle: "Industry Solutions",
+        solutionsSubtitle: "Pilot programs designed for different food categories and commercial applications.",
+        solutions: {
           seafood: {
-            title: "Seafood 4.0 Premium Packaged Seafood",
-            desc: "Built around IFP Superchilling, connecting seafood processing, packaged retail, shelf-life extension, freshness risk control, and premium pricing strategy.",
-            tags: ["IFP Reference", "Batch Registration", "Freshness Risk", "Premium Pricing"]
+            title: "Seafood 4.0 Premium Packaged Seafood Program",
+            desc: "For seafood processing, packaged retail, and premium channel applications, combining IFP Superchilling, batch traceability, freshness risk control, and value-upgrade strategy.",
+            tags: ["IFP Reference", "Batch Traceability", "Shelf-Life Extension", "Premium Market"],
+            cta: "View Seafood Program"
           },
           produce: {
-            title: "Produce AI Bridge",
-            desc: "Connect partners such as Neolithics and OneThird AI, then translate inspection outputs into storage settings, shelf-life routing, and channel recommendations.",
-            tags: ["AI Inspection Bridge", "Chilling Injury Risk", "Shelf-life Routing", "Channel Guidance"]
+            title: "Produce AI Bridge Program",
+            desc: "Connect produce inspection partners with preservation management, translating inspection results into storage conditions, shelf-life control, and channel allocation guidance.",
+            tags: ["AI Inspection", "Chilling Injury Risk", "Shelf-Life Routing", "Channel Guidance"],
+            cta: "View Produce AI Bridge"
           },
           beef: {
-            title: "Beef Aging Lab",
-            desc: "Transform aging, tenderization, cut upgrading, and premium retail workflows into traceable, report-ready AI modules.",
-            tags: ["49-Day Validation", "Aging Modes", "Value Upgrade", "Commercial Conversion"]
+            title: "Beef Aging & Tenderization Program",
+            desc: "Built for beef aging and tougher-cut tenderization, from condition design and quality tracking to value creation and premium retail applications.",
+            tags: ["49-Day Validation", "Aging / Tenderization", "Value Upgrade", "Premium Retail"],
+            cta: "View Beef Program"
           }
         },
+        produce: {
+          eyebrow: "Produce AI Bridge",
+          title: "From AI Inspection to Preservation Execution",
+          subtitle: "Turn produce inspection results into preservation settings, device execution, and channel decisions through one connected pilot workflow.",
+          buttons: ["View Deployment Flow", "View Preservation Recommendations"],
+          painTitle: "Common Challenges in Fresh Produce Operations",
+          painSubtitle: "Inspection, preservation, and channel decisions are often split across different systems.",
+          pains: [
+            "Inspection results are not connected to real storage settings",
+            "Quality differences are visible, but shipment routing is unclear",
+            "Chilling-injury risk is not translated into equipment actions",
+            "Shelf-life interpretation and channel allocation are not standardized"
+          ],
+          coreTitle: "Core Solution",
+          coreSubtitle: "Produce AI Bridge connects inspection AI, preservation logic, and KING SON execution layers.",
+          cores: [
+            ["Inspection Data Input", "Connect AI inspection outputs such as ripeness, internal quality, defect risk, and estimated shelf life."],
+            ["Preservation Recommendation", "Provide suggested temperature, humidity, and holding strategy based on product type, maturity, chilling risk, and channel needs."],
+            ["Device and IoT Execution", "Map preservation recommendations to KING SON multi-cabinet pilot execution and IoT monitoring."]
+          ],
+          flowTitle: "Deployment Flow",
+          flowSubtitle: "Move from inspection to execution, then into shelf-life and channel decisions.",
+          flow: ["Import inspection data", "Interpret chilling and preservation risk", "Generate storage recommendations", "Assign to equipment / multi-cabinet pilot setup", "Output shelf-life and channel recommendations"],
+          recTitle: "Preservation Recommendation",
+          recSubtitle: "The platform does not apply one fixed condition to all produce. Recommendations are differentiated by product characteristics, chilling sensitivity, and estimated shelf life.",
+          recTags: ["Product", "Ripeness Level", "Chilling Sensitivity", "Recommended Temperature", "Recommended Humidity", "Recommended Holding Days", "Recommended Channel"],
+          iotTitle: "Device and IoT Integration",
+          iotSubtitle: "The purpose of Produce AI Bridge is not only to display inspection results, but to bring recommended conditions into real equipment execution and monitoring.",
+          iotItems: ["Multi-cabinet pilot setup", "Cabinet temperature and humidity monitoring", "Alerts and batch traceability"],
+          outputTitle: "Commercial Output",
+          outputs: ["Longer sellable window", "Lower waste and return risk", "Better grading and channel allocation efficiency", "Support premium retail, distribution, and export use cases"],
+          forTitle: "Who This Program Is For",
+          forItems: ["Produce inspection partners", "Grading and distribution centers", "Retailers and premium supermarkets", "Export-oriented produce supply chains"]
+        },
+        seafood: {
+          eyebrow: "Seafood 4.0",
+          title: "Seafood 4.0 Premium Packaged Seafood Program",
+          subtitle: "Built around IFP Superchilling, this program connects seafood processing, packaged retail, freshness risk control, shelf-life extension, and premium pricing strategy.",
+          buttons: ["View Deployment Flow", "View Validated Results"],
+          painTitle: "Common Challenges in Seafood Operations",
+          painSubtitle: "Seafood preservation often faces short shelf life, high waste, unstable quality, and inconsistent premium positioning.",
+          pains: [
+            "Freshness and shelf life are difficult to extend consistently",
+            "Premium packaged seafood lacks standardized preservation logic",
+            "Batch, equipment, and quality data are disconnected",
+            "Waste and channel loss reduce premium pricing potential"
+          ],
+          coreTitle: "Core Solution",
+          coreSubtitle: "Seafood 4.0 is not just cold storage. It is a preservation, monitoring, and value-conversion program.",
+          cores: [
+            ["IFP Superchilling", "Design storage conditions by seafood type and IFP logic to balance quality stability and ice-fraction control."],
+            ["Batch and Freshness Control", "Use QR registration, batch traceability, freshness risk, and shelf-life monitoring to build a traceable workflow."],
+            ["Premium Market Conversion", "Turn preservation settings and product condition into case-ready retail, export, and premium pricing strategies."]
+          ],
+          flowTitle: "Deployment Flow",
+          flowSubtitle: "From seafood batch registration to preservation execution, then into shelf-life and shipment decisions.",
+          flow: ["Register batch", "Estimate IFP and set conditions", "Assign equipment / multi-cabinet pilot", "Monitor freshness and shelf life", "Output shipment and pricing suggestions"],
+          resultTitle: "Validated Results",
+          resultSubtitle: "Seafood 4.0 aligns with shelf-life extension, waste reduction, and premium packaged seafood goals.",
+          resultTags: ["20–30% Shelf-life Extension", "Waste Reduction up to 15%", "Premium Case-ready Seafood", "IFP Precision Control"],
+          iotTitle: "Device and IoT Integration",
+          iotSubtitle: "Map seafood preservation settings into KING SON multi-cabinet execution and IoT monitoring.",
+          iotItems: ["Seafood batch QR registration", "Cabinet temperature and humidity monitoring", "Alerts and freshness tracking"],
+          outputTitle: "Commercial Output",
+          outputs: ["Longer sellable window", "Lower waste and shrink", "Support premium packaged positioning", "Greater flexibility for export and retail channels"],
+          forTitle: "Who This Program Is For",
+          forItems: ["Seafood processors", "Packaged seafood brands", "Premium retail and supermarket channels", "Export-oriented seafood supply chains"]
+        },
+        beef: {
+          eyebrow: "Beef Aging & Tenderization",
+          title: "Beef Aging & Tenderization Program",
+          subtitle: "Built around beef aging and tough-cut tenderization, combining IFP control, quality tracking, value upgrade, and premium retail applications into a repeatable pilot model.",
+          buttons: ["View Deployment Flow", "View Validated Results"],
+          painTitle: "Common Challenges in Beef Programs",
+          painSubtitle: "Beef aging and tenderization often suffer from non-standard conditions, unstable quality, low cut value, and unclear premium retail conversion.",
+          pains: [
+            "Tough cuts remain low-value without a stable upgrade model",
+            "Aging conditions and quality performance are hard to standardize",
+            "Aging outcomes lack traceable data and reporting",
+            "Price uplift and premium channel use cases lack quantified evidence"
+          ],
+          coreTitle: "Core Solution",
+          coreSubtitle: "Beef Aging & Tenderization is built on validation data and commercial conversion.",
+          cores: [
+            ["Condition Design", "Set tenderization, wet-aging, or dry-aging logic based on cut characteristics, target use, and IFP references."],
+            ["Quality and Flavor Tracking", "Track shear force, sensory evaluation, aging days, and flavor change across the pilot."],
+            ["Value Upgrade and Premium Retail", "Convert aging and tenderization outcomes into higher pricing, longer selling windows, and premium positioning."]
+          ],
+          flowTitle: "Deployment Flow",
+          flowSubtitle: "From cut selection and condition design to aging control and commercial output.",
+          flow: ["Select cut and target use", "Set aging / tenderization conditions", "Assign equipment / multi-cabinet pilot", "Track quality and flavor evolution", "Output pricing and channel guidance"],
+          resultTitle: "Validated Results",
+          resultSubtitle: "The program is built on evidence suitable for premium retail and value upgrade use cases.",
+          resultTags: ["49-Day Wet-aging Validation", "-1.9°C ±0.3°C", "Day 35–49 Value Peak", "Dynamic Pricing to $20–22/lb"],
+          iotTitle: "Quality and Data Tracking",
+          iotSubtitle: "Use batch registration, quality indicators, aging days, and AI reports to make outcomes easier to validate and replicate.",
+          iotItems: ["Batch and cut tracking", "Shear force and sensory evaluation", "Aging curves and report output"],
+          outputTitle: "Commercial Output",
+          outputs: ["Upgrade lower-value cuts", "Support premium retail and foodservice", "Create higher pricing and stronger positioning", "Build a repeatable aging and tenderization model"],
+          forTitle: "Who This Program Is For",
+          forItems: ["Beef importers and processors", "Aged meat specialty brands", "Premium retailers and butcher shops", "Foodservice and fine-dining supply chains"]
+        },
         pilot: {
-          heroEyebrow: "Multi-Cabinet Pilot Center",
-          heroTitle: "Manage ingredient logic and pilot conditions through a multi-cabinet pilot cluster",
-          heroSubtitle: "A 4-door glass cabinet operates as one cabinet with one control condition, not four independent temperature zones. For multi-condition pilots, a multi-cabinet pilot cluster is recommended, with separate cabinets assigned to seafood, produce, beef, and validation groups.",
-          categories: {
-            seafood: "Seafood",
-            produce: "Produce",
-            beef: "Beef",
-            other: "Other Meat"
-          },
+          title: "Pilot Deployment",
+          subtitle: "Single-cabinet, multi-cabinet, or validation/control configurations depending on pilot scope and verification needs. A 4-door glass cabinet operates as one cabinet with one control condition, so multi-condition pilots should be planned with multiple cabinets.",
+          categories: { seafood: "Seafood", produce: "Produce", beef: "Beef", other: "Other Meat" },
           cabinetsTitle: "Cabinet Assignment",
-          status: "Status",
-          item: "Item",
-          mode: "Pilot Mode",
-          target: "Setpoint",
-          risk: "Risk",
-          setupTitle: "Batch Setup",
-          batch: "Batch ID",
-          qr: "QR Code",
-          category: "Category",
-          itemLabel: "Item",
-          packaging: "Packaging",
-          destination: "Destination / Channel",
-          save: "Create Pilot Batch",
-          aiTitle: "AI Recommendation",
-          estimatedIFP: "Estimated IFP",
-          recommendedMode: "Recommended Mode",
-          recommendedTemp: "Recommended Temp",
-          recommendedHumidity: "Recommended Humidity",
-          iceRatio: "Estimated Ice Fraction",
-          pilotDays: "Suggested Pilot Days",
-          summary: "AI Summary",
+          labels: {
+            status: "Status",
+            item: "Item",
+            mode: "Pilot Mode",
+            target: "Setpoint",
+            risk: "Risk",
+            batch: "Batch ID",
+            qr: "QR Code",
+            category: "Category",
+            itemLabel: "Item",
+            packaging: "Packaging",
+            destination: "Destination / Channel",
+            save: "Create Pilot Batch",
+            estimatedIFP: "Estimated IFP",
+            recommendedMode: "Recommended Mode",
+            recommendedTemp: "Recommended Temp",
+            recommendedHumidity: "Recommended Humidity",
+            iceRatio: "Estimated Ice Fraction",
+            pilotDays: "Suggested Pilot Days",
+            summary: "AI Summary"
+          },
           flowTitle: "Pilot Workflow",
-          s1: "Batch Setup",
-          s2: "Cabinet Assignment",
-          s3: "Daily Inspection",
-          s4: "Observation",
-          s5: "AI Report",
-          clusterTitle: "Pilot Cluster Context"
+          flow: ["Batch Setup", "Cabinet Assignment", "Daily Inspection", "Observation", "AI Report"],
+          context: "Pilot Cluster Context"
         },
         evidence: {
-          heroEyebrow: "Evidence & AI Reports",
-          heroTitle: "Use validation data, commercial impact, and GPT reporting to make the platform credible",
-          heroSubtitle: "Bring together the 49-day beef wet-aging validation, the Seafood Strategic Alliance narrative, IFP precision control logic, and AI-generated reports into one evidence-driven page.",
-          title: "Core Validation Modules",
-          subtitle: "Build platform credibility on real test conditions, measurable data, and business outcomes.",
-          beefTitle: "Beef 49-Day Retail Validation",
-          beefDesc: "Wet-aging validation was conducted at -1.9°C ±0.3°C and ±5% RH, with the strongest commercial window concentrated between Day 35 and Day 49.",
-          seafoodTitle: "Seafood Strategic Alliance 2026",
-          seafoodDesc: "The alliance model focuses on case-ready premium seafood, processor-to-retail data linkage, shelf-life extension, and waste reduction.",
-          ifpTitle: "IFP Precision Control Logic",
-          ifpDesc: "Platform differentiation comes from category-based IFP estimation, cabinet-level setpoints, humidity control, and operational risk cues.",
-          metricsTitle: "Commercial Impact Highlights",
-          m1: "49-day wet-aging validation",
-          m2: "Day 35–49 value peak",
-          m3: "20–30% shelf-life extension",
-          m4: "Waste reduction up to 15%",
-          m5: "Dynamic pricing to $20–22/lb",
-          m6: "IFP precision ±0.3°C",
+          title: "Evidence & AI Reports",
+          subtitle: "Measured conditions, experimental data, and commercial outcomes that support customer adoption decisions.",
+          cards: [
+            ["49-Day Beef Wet-Aging Validation", "Test condition used -1.9°C ±0.3°C and ±5% RH, with value concentrated between Day 35 and Day 49.", "-1.9°C ±0.3°C"],
+            ["Seafood 4.0 Strategic Application", "Focused on premium case-ready seafood, shelf-life extension, and waste reduction.", "20–30% Shelf life"],
+            ["IFP Precision Logic", "Category-based IFP estimation combined with cabinet-level condition design and AI-generated reporting.", "Cabinet-level Logic"]
+          ],
+          impactTitle: "Commercial Impact Highlights",
+          impact: ["49-day wet-aging validation", "Day 35–49 value peak", "20–30% shelf-life extension", "Waste reduction up to 15%", "Dynamic pricing to $20–22/lb", "IFP precision ±0.3°C"],
           reportTitle: "AI Report Output",
-          reportSubtitle: "The same data structure can generate operational summaries, client reports, and R&D specs in both Traditional Chinese and English.",
-          reportMode: "Output Mode",
-          summaryMode: "Operational Summary",
-          clientMode: "Client Report",
-          rdMode: "R&D Spec",
-          generate: "Generate Report",
-          placeholder: "Click the button to generate the integrated GPT report output."
+          reportSubtitle: "Turn device conditions, batch data, quality intelligence, and pilot logic into readable, proposal-ready, and traceable outputs.",
+          modes: { summary: "Operational Summary", client: "Client Report", rd: "R&D Spec" },
+          button: "Generate Report",
+          placeholder: "Click the button to generate the integrated GPT report output.",
+          forTitle: "Who This Platform Is For",
+          forItems: ["Seafood processors and packaged seafood brands", "Produce inspection and distribution operators", "Beef aging programs and premium retailers", "Cross-border pilot and channel validation projects"]
         },
-        previewCards: {
-          p1: "Solution-led Overview",
-          p1d: "Lead with industry solutions first, then reveal platform modules.",
-          p2: "Multi-Cabinet Pilot Center",
-          p2d: "Use a multi-cabinet pilot cluster instead of implying four independent temperature zones in one unit.",
-          p3: "Evidence-backed Reports",
-          p3d: "Use validated data and GPT outputs to support customer-facing narratives."
-        },
-        status: {
-          active: "Active",
-          warning: "Watch",
-          pending: "Pending",
-          low: "Low",
-          medium: "Medium",
-          high: "High"
-        }
+        status: { active: "Active", warning: "Watch", pending: "Pending", low: "Low", medium: "Medium" }
       }
     };
 
@@ -536,8 +576,8 @@
         humidity: "92%",
         iceRatio: "0%",
         pilotDays: "5 - 7",
-        summaryZh: "蔬果以冷害/凍害風險為主，不建議用海鮮或肉類的 IFP superchilling 邏輯。",
-        summaryEn: "Produce should prioritize chilling-injury prevention rather than seafood or meat-style IFP superchilling logic."
+        summaryZh: "蔬果以冷害 / 凍害風險為主，應依檢測結果調整保存條件與通路配置。",
+        summaryEn: "Produce programs should prioritize chilling-risk control and channel routing based on inspection results."
       },
       beef: {
         zhName: "牛後腿肉｜嫩化試點",
@@ -572,53 +612,156 @@
       { id: "d", name: "Cabinet D", category: "other", status: "warning", risk: "medium" }
     ];
 
-    function Panel({ children, style = {} }) {
-      return <div className="panel" style={style}>{children}</div>;
-    }
+    const Panel = ({ children, style = {} }) => <div className="panel" style={style}>{children}</div>;
 
-    function SectionHeading({ title, subtitle }) {
-      return (
-        <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{title}</div>
-          <div style={{ marginTop: 8, maxWidth: 920, fontSize: 16, lineHeight: 1.85, color: "#475569" }}>{subtitle}</div>
-        </div>
-      );
-    }
+    const SectionHeading = ({ title, subtitle }) => (
+      <div style={{ marginBottom: 20 }}>
+        <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{title}</div>
+        <div style={{ marginTop: 8, maxWidth: 920, fontSize: 16, lineHeight: 1.85, color: "#475569" }}>{subtitle}</div>
+      </div>
+    );
 
-    function MetricCard({ label, value, icon = null, dark = false }) {
-      return (
-        <div style={{
-          background: dark ? "rgba(255,255,255,0.06)" : "#f8fafc",
-          borderRadius: 22,
-          border: dark ? "1px solid rgba(255,255,255,0.10)" : "1px solid #e2e8f0",
-          padding: 16
-        }}>
-          <div style={{ fontSize: 12, fontWeight: 800, color: dark ? "#94a3b8" : "#64748b", letterSpacing: 0.2 }}>{label}</div>
-          <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 8, fontSize: 22, fontWeight: 900, color: dark ? "#ffffff" : "#0f172a" }}>
-            {icon}
-            {value}
-          </div>
+    const MetricCard = ({ label, value, icon = null, dark = false }) => (
+      <div style={{
+        background: dark ? "rgba(255,255,255,0.06)" : "#f8fafc",
+        borderRadius: 22,
+        border: dark ? "1px solid rgba(255,255,255,0.10)" : "1px solid #e2e8f0",
+        padding: 16
+      }}>
+        <div style={{ fontSize: 12, fontWeight: 800, color: dark ? "#94a3b8" : "#64748b" }}>{label}</div>
+        <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 8, fontSize: 22, fontWeight: 900, color: dark ? "#ffffff" : "#0f172a" }}>
+          {icon}{value}
         </div>
-      );
-    }
+      </div>
+    );
 
-    function ImpactCard({ value, label, color = "#0f172a", dark = false }) {
+    const ImpactCard = ({ value, label, color = "#0f172a", dark = false }) => (
+      <div style={{
+        background: dark ? "rgba(255,255,255,0.08)" : "#f8fafc",
+        borderRadius: 22,
+        border: dark ? "1px solid rgba(255,255,255,0.10)" : "1px solid #e2e8f0",
+        padding: 18
+      }}>
+        <div style={{ fontSize: 26, fontWeight: 900, color }}>{value}</div>
+        <div style={{ marginTop: 8, fontSize: 14, lineHeight: 1.8, color: dark ? "#dbeafe" : "#475569", fontWeight: 700 }}>{label}</div>
+      </div>
+    );
+
+    function ProgramSection({ data, theme }) {
+      const themeMap = {
+        produce: "linear-gradient(135deg,#0f172a 0%,#12324a 58%,#0f766e 100%)",
+        seafood: "linear-gradient(135deg,#0f172a 0%,#0f3552 58%,#0f766e 100%)",
+        beef: "linear-gradient(135deg,#0f172a 0%,#2b1f18 58%,#92400e 100%)"
+      };
       return (
-        <div style={{
-          background: dark ? "rgba(255,255,255,0.08)" : "#f8fafc",
-          borderRadius: 22,
-          border: dark ? "1px solid rgba(255,255,255,0.10)" : "1px solid #e2e8f0",
-          padding: 18
-        }}>
-          <div style={{ fontSize: 26, fontWeight: 900, color }}>{value}</div>
-          <div style={{ marginTop: 8, fontSize: 14, lineHeight: 1.8, color: dark ? "#dbeafe" : "#475569", fontWeight: 700 }}>{label}</div>
-        </div>
+        <>
+          <Panel style={{ padding: 36, background: themeMap[theme], borderColor: "#0f172a", overflow: "hidden", position: "relative" }}>
+            <div style={{ position: "absolute", top: -36, right: -28, width: 220, height: 220, borderRadius: 999, background: "rgba(255,255,255,0.08)" }} />
+            <div style={{ position: "relative", zIndex: 1 }}>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 999, background: "rgba(255,255,255,0.10)", color: "#dbeafe", fontSize: 12, fontWeight: 800 }}>
+                {data.eyebrow}
+              </div>
+              <h1 style={{ margin: "18px 0 0", maxWidth: 860, fontSize: "clamp(34px,5vw,56px)", lineHeight: 1.08, fontWeight: 950, color: "#ffffff" }}>
+                {data.title}
+              </h1>
+              <p style={{ margin: "18px 0 0", maxWidth: 900, fontSize: 18, lineHeight: 1.9, color: "#e2e8f0", fontWeight: 500 }}>
+                {data.subtitle}
+              </p>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
+                <a href="#pilot-deployment" className="btn-dark" style={{ background: "#ffffff", color: "#0f172a" }}>{data.buttons[0]}</a>
+                <a href="#evidence-reports" className="btn-light">{data.buttons[1]}</a>
+              </div>
+            </div>
+          </Panel>
+
+          <section style={{ marginTop: 24 }}>
+            <SectionHeading title={data.painTitle} subtitle={data.painSubtitle} />
+            <div className="grid-2">
+              {data.pains.map((item) => (
+                <Panel key={item} style={{ padding: 24 }}>
+                  <div style={{ fontSize: 16, lineHeight: 1.9, color: "#334155", fontWeight: 600 }}>{item}</div>
+                </Panel>
+              ))}
+            </div>
+          </section>
+
+          <section style={{ marginTop: 24 }}>
+            <SectionHeading title={data.coreTitle} subtitle={data.coreSubtitle} />
+            <div className="grid-3">
+              {data.cores.map(([title, desc]) => (
+                <Panel key={title} style={{ padding: 28 }}>
+                  <div style={{ fontSize: 24, fontWeight: 900, color: "#0f172a" }}>{title}</div>
+                  <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.9, color: "#334155", fontWeight: 500 }}>{desc}</div>
+                </Panel>
+              ))}
+            </div>
+          </section>
+
+          <section style={{ marginTop: 24 }}>
+            <SectionHeading title={data.flowTitle} subtitle={data.flowSubtitle} />
+            <div className="grid-steps">
+              {data.flow.map((step, idx) => (
+                <Panel key={step} style={{ padding: 18 }}>
+                  <div style={{ fontSize: 12, fontWeight: 800, color: "#64748b" }}>STEP {idx + 1}</div>
+                  <div style={{ marginTop: 10, fontSize: 15, fontWeight: 800, color: "#0f172a", lineHeight: 1.5 }}>{step}</div>
+                </Panel>
+              ))}
+            </div>
+          </section>
+
+          <section style={{ marginTop: 24 }}>
+            <div className="grid-2">
+              <Panel style={{ padding: 28 }}>
+                <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{data.recTitle || data.resultTitle}</div>
+                <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.9, color: "#334155", fontWeight: 500 }}>
+                  {data.recSubtitle || data.resultSubtitle}
+                </div>
+                <div style={{ marginTop: 18, display: "grid", gap: 12 }}>
+                  {(data.recTags || data.resultTags).map((item) => <div key={item} className="tag">{item}</div>)}
+                </div>
+              </Panel>
+
+              <Panel style={{ padding: 28 }}>
+                <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{data.iotTitle}</div>
+                <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.9, color: "#334155", fontWeight: 500 }}>
+                  {data.iotSubtitle}
+                </div>
+                <div style={{ marginTop: 18, display: "grid", gap: 12 }}>
+                  {data.iotItems.map((item) => (
+                    <div key={item} style={{ fontSize: 15, lineHeight: 1.85, color: "#334155", fontWeight: 600 }}>{item}</div>
+                  ))}
+                </div>
+              </Panel>
+            </div>
+          </section>
+
+          <section style={{ marginTop: 24 }}>
+            <div className="grid-2">
+              <Panel style={{ padding: 28 }}>
+                <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{data.outputTitle}</div>
+                <div style={{ marginTop: 18, display: "grid", gap: 12 }}>
+                  {data.outputs.map((item) => (
+                    <div key={item} style={{ fontSize: 15, lineHeight: 1.85, color: "#334155", fontWeight: 600 }}>{item}</div>
+                  ))}
+                </div>
+              </Panel>
+
+              <Panel style={{ padding: 28 }}>
+                <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{data.forTitle}</div>
+                <div style={{ marginTop: 18, display: "grid", gap: 12 }}>
+                  {data.forItems.map((item) => (
+                    <div key={item} style={{ fontSize: 15, lineHeight: 1.85, color: "#334155", fontWeight: 600 }}>{item}</div>
+                  ))}
+                </div>
+              </Panel>
+            </div>
+          </section>
+        </>
       );
     }
 
     function App() {
       const [lang, setLang] = useState("zh");
-      const [page, setPage] = useState("overview");
       const [category, setCategory] = useState("seafood");
       const [selectedCabinet, setSelectedCabinet] = useState("a");
       const [reportMode, setReportMode] = useState("summary");
@@ -646,42 +789,42 @@
           zh: {
             summary:
 `營運摘要
-- 平台正式定位為「慶聲 AI 試點平台 / King Son AI PilotHub」
-- 多條件試點應採多櫃試點群組，不以單台四門玻璃設備誤解為四個獨立溫區
+- 平台定位為「慶聲 AI 試點平台 / King Son AI PilotHub」
+- 多條件試點建議採多櫃試點群組，而非把單台四門玻璃設備誤解為四個獨立溫區
 - Beef 49-Day 驗證條件為 -1.9°C ±0.3°C、±5% RH
-- Seafood alliance 模型聚焦 shelf life 延長、waste reduction 與 premium case-ready strategy`,
+- Seafood 4.0 應用聚焦 shelf life 延長、waste reduction 與 premium case-ready strategy`,
             client:
 `客戶報告
-- KING SON AI PilotHub 為食品科技試點平台，整合設備監控、IFP 試點、品質數據與 AI 報告
-- 建議以 Multi-Cabinet Pilot Cluster 形式規劃多條件試點
-- Beef aging、Seafood 4.0 與 Produce AI Bridge 可作為三大產業導入模組
+- 慶聲 AI 試點平台整合設備監控、IFP 試點、品質數據與 AI 報告
+- 可依海鮮、蔬果、牛肉建立不同導入方案
+- 多條件試點可採 Multi-Cabinet Pilot Cluster 規劃
 - 平台支援繁中 / 英文雙語展示與提案`,
             rd:
 `研發規格
 - brand_name_zh: 慶聲 AI 試點平台
 - brand_name_en: King Son AI PilotHub
-- architecture: overview / pilot center / evidence & ai reports
+- architecture: overview / pilot deployment / evidence & ai reports
 - pilot_logic: cabinet-level assignment, not door-level temperature zones
 - report_output: bilingual GPT summary / client report / R&D spec`
           },
           en: {
             summary:
 `Operational Summary
-- The platform is formally positioned as "慶聲 AI 試點平台 / King Son AI PilotHub"
-- Multi-condition pilots should use a multi-cabinet pilot cluster, not assume four independent temperature zones within one 4-door cabinet
+- The platform is positioned as 慶聲 AI 試點平台 / King Son AI PilotHub
+- Multi-condition pilots should use a multi-cabinet pilot cluster rather than assume four independent temperature zones in one cabinet
 - Beef 49-day validation used -1.9°C ±0.3°C and ±5% RH
-- The Seafood alliance model focuses on shelf-life extension, waste reduction, and premium case-ready strategy`,
+- Seafood 4.0 focuses on shelf-life extension, waste reduction, and premium case-ready strategy`,
             client:
 `Client Report
-- KING SON AI PilotHub is a food-tech pilot platform integrating device monitoring, IFP pilots, quality intelligence, and AI reporting
+- King Son AI PilotHub integrates device monitoring, IFP pilots, quality intelligence, and AI reporting
+- Programs are structured for seafood, produce, and beef use cases
 - Multi-condition pilots are best planned as a multi-cabinet pilot cluster
-- Beef aging, Seafood 4.0, and Produce AI Bridge serve as the three core solution modules
-- The platform supports bilingual display and proposal workflows`,
+- The platform supports bilingual presentation and proposal workflows`,
             rd:
 `R&D Spec
 - brand_name_zh: 慶聲 AI 試點平台
 - brand_name_en: King Son AI PilotHub
-- architecture: overview / pilot center / evidence & ai reports
+- architecture: overview / pilot deployment / evidence & ai reports
 - pilot_logic: cabinet-level assignment, not door-level temperature zones
 - report_output: bilingual GPT summary / client report / R&D spec`
           }
@@ -689,25 +832,10 @@
         setReportText(outputs[lang][reportMode]);
       };
 
-      const industryCards = [
-        {
-          icon: <Fish color="#0f4c81" size={26} />,
-          title: t.industries.seafood.title,
-          desc: t.industries.seafood.desc,
-          tags: t.industries.seafood.tags
-        },
-        {
-          icon: <Leaf color="#166534" size={26} />,
-          title: t.industries.produce.title,
-          desc: t.industries.produce.desc,
-          tags: t.industries.produce.tags
-        },
-        {
-          icon: <Beef color="#92400e" size={26} />,
-          title: t.industries.beef.title,
-          desc: t.industries.beef.desc,
-          tags: t.industries.beef.tags
-        }
+      const solutionCards = [
+        { ...t.solutions.produce, href: "#produce-ai-bridge" },
+        { ...t.solutions.seafood, href: "#seafood-4" },
+        { ...t.solutions.beef, href: "#beef-aging" }
       ];
 
       return (
@@ -717,16 +845,16 @@
               <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "10px 16px", borderRadius: 999, background: "#0f172a", color: "#fff", fontSize: 13, fontWeight: 800, width: "fit-content" }}>
-                    <Globe size={14} />
-                    {t.brandEn}
+                    <Globe size={14} />{t.brandEn}
                   </div>
                   <div style={{ fontSize: 14, fontWeight: 800, color: "#0f172a" }}>{t.brand}</div>
                 </div>
 
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                  <button className={`chip ${page === "overview" ? "chip-active" : ""}`} onClick={() => setPage("overview")}>{t.nav.overview}</button>
-                  <button className={`chip ${page === "pilot" ? "chip-active" : ""}`} onClick={() => setPage("pilot")}>{t.nav.pilot}</button>
-                  <button className={`chip ${page === "evidence" ? "chip-active" : ""}`} onClick={() => setPage("evidence")}>{t.nav.evidence}</button>
+                  <a className="chip chip-active" href="#overview">{t.nav.overview}</a>
+                  <a className="chip" href="#solutions">{t.nav.solutions}</a>
+                  <a className="chip" href="#pilot-deployment">{t.nav.pilot}</a>
+                  <a className="chip" href="#evidence-reports">{t.nav.evidence}</a>
                   <button className="chip" onClick={() => setLang(lang === "zh" ? "en" : "zh")}>{t.switchLang}</button>
                 </div>
               </div>
@@ -734,402 +862,360 @@
           </div>
 
           <div className="shell" style={{ display: "grid", gap: 24 }}>
-            {page === "overview" && (
-              <>
-                <div className="grid-hero">
-                  <Panel style={{ padding: 36, background: "linear-gradient(135deg, #0f172a 0%, #13293d 58%, #0f4c81 100%)", borderColor: "#0f172a", overflow: "hidden", position: "relative" }}>
-                    <div style={{ position: "absolute", top: -46, right: -40, width: 220, height: 220, borderRadius: 999, background: "rgba(255,255,255,0.08)" }} />
-                    <div style={{ position: "absolute", left: -30, bottom: -50, width: 180, height: 180, borderRadius: 999, background: "rgba(16,185,129,0.10)" }} />
-                    <div style={{ position: "relative", zIndex: 1 }}>
-                      <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 999, background: "rgba(255,255,255,0.10)", color: "#dbeafe", fontSize: 12, fontWeight: 800 }}>
-                        <Sparkles size={14} />
-                        {t.overview.heroEyebrow}
-                      </div>
-                      <h1 style={{ margin: "18px 0 0", maxWidth: 860, fontSize: "clamp(34px, 5vw, 60px)", lineHeight: 1.06, fontWeight: 950, color: "#ffffff" }}>
-                        {t.brand}
-                      </h1>
-                      <p style={{ margin: "12px 0 0", maxWidth: 880, fontSize: 20, lineHeight: 1.7, color: "#ffffff", fontWeight: 700 }}>
-                        {t.subtitle}
-                      </p>
-                      <p style={{ margin: "18px 0 0", maxWidth: 880, fontSize: 18, lineHeight: 1.9, color: "#e2e8f0", fontWeight: 500 }}>
-                        {t.overview.heroSubtitle}
-                      </p>
-                      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
-                        <button className="btn-dark" style={{ background: "#ffffff", color: "#0f172a" }}>{t.overview.primary}</button>
-                        <button className="btn-light" onClick={() => setPage("pilot")}>{t.overview.secondary}</button>
-                      </div>
-                      <div className="grid-2" style={{ marginTop: 24 }}>
-                        <ImpactCard value={t.overview.stat1} label="Platform Module" color="#ffffff" dark />
-                        <ImpactCard value={t.overview.stat2} label="System Logic" color="#ffffff" dark />
-                        <ImpactCard value={t.overview.stat3} label="Commercial Layer" color="#ffffff" dark />
-                        <ImpactCard value={t.overview.stat4} label="Client Readiness" color="#ffffff" dark />
-                      </div>
-                    </div>
-                  </Panel>
-
-                  <Panel style={{ padding: 28 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <Network color="#0f4c81" />
-                      <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>Platform Positioning</div>
-                    </div>
-                    <div style={{ marginTop: 16, padding: 18, borderRadius: 22, background: "#f8fafc", border: "1px solid #e2e8f0" }}>
-                      <div style={{ fontSize: 16, lineHeight: 1.9, color: "#475569" }}>
-                        {lang === "zh"
-                          ? "平台定位為食品科技試點平台，從設備監控延伸到 IFP 試點、食材批次、Evidence 模組與 GPT 報告輸出。"
-                          : "The platform is positioned as a food-tech pilot platform, extending device monitoring into IFP pilots, batch logic, evidence modules, and GPT reporting."}
-                      </div>
-                    </div>
-                    <div style={{ marginTop: 16, display: "grid", gap: 14 }}>
-                      {[t.previewCards.p1, t.previewCards.p2, t.previewCards.p3].map((title, i) => (
-                        <div key={title} style={{ borderRadius: 20, border: "1px solid #e2e8f0", padding: 16, background: "#ffffff" }}>
-                          <div style={{ fontSize: 15, fontWeight: 800, color: "#0f172a" }}>{title}</div>
-                          <div style={{ marginTop: 6, fontSize: 14, lineHeight: 1.8, color: "#475569" }}>
-                            {[t.previewCards.p1d, t.previewCards.p2d, t.previewCards.p3d][i]}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </Panel>
-                </div>
-
-                <div>
-                  <SectionHeading title={t.overview.sectionTitle} subtitle={t.overview.sectionSubtitle} />
-                  <div className="grid-3">
-                    {industryCards.map((card) => (
-                      <Panel key={card.title} style={{ padding: 28 }}>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                          {card.icon}
-                          <ChevronRight color="#64748b" size={18} />
-                        </div>
-                        <div style={{ marginTop: 18, fontSize: 28, fontWeight: 900, lineHeight: 1.22, color: "#0f172a" }}>{card.title}</div>
-                        <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.95, color: "#334155", fontWeight: 500 }}>{card.desc}</div>
-                        <div style={{ marginTop: 18, display: "flex", flexWrap: "wrap", gap: 10 }}>
-                          {card.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
-                        </div>
-                        <div style={{ marginTop: 20 }}>
-                          <button className="btn-dark" style={{ width: "auto", display: "inline-flex", alignItems: "center", gap: 8 }}>
-                            View Module <ArrowRight size={16} />
-                          </button>
-                        </div>
-                      </Panel>
+            <section id="overview" className="anchor grid-hero">
+              <Panel style={{ padding: 36, background: "linear-gradient(135deg,#0f172a 0%,#13293d 58%,#0f4c81 100%)", borderColor: "#0f172a", overflow: "hidden", position: "relative" }}>
+                <div style={{ position: "absolute", top: -46, right: -40, width: 220, height: 220, borderRadius: 999, background: "rgba(255,255,255,0.08)" }} />
+                <div style={{ position: "absolute", left: -30, bottom: -50, width: 180, height: 180, borderRadius: 999, background: "rgba(16,185,129,0.10)" }} />
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 999, background: "rgba(255,255,255,0.10)", color: "#dbeafe", fontSize: 12, fontWeight: 800 }}>
+                    <Sparkles size={14} />{t.hero.eyebrow}
+                  </div>
+                  <h1 style={{ margin: "18px 0 0", maxWidth: 860, fontSize: "clamp(34px,5vw,60px)", lineHeight: 1.06, fontWeight: 950, color: "#fff" }}>{t.brand}</h1>
+                  <p style={{ margin: "12px 0 0", maxWidth: 880, fontSize: 20, lineHeight: 1.7, color: "#fff", fontWeight: 700 }}>{t.subtitle}</p>
+                  <p style={{ margin: "18px 0 0", maxWidth: 900, fontSize: 18, lineHeight: 1.9, color: "#e2e8f0", fontWeight: 500 }}>{t.hero.subtitle}</p>
+                  <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
+                    <a href="#solutions" className="btn-dark" style={{ background: "#fff", color: "#0f172a" }}>{t.hero.primary}</a>
+                    <a href="#pilot-deployment" className="btn-light">{t.hero.secondary}</a>
+                  </div>
+                  <div className="grid-2" style={{ marginTop: 24 }}>
+                    {t.hero.stats.map((stat, idx) => (
+                      <ImpactCard key={stat} value={stat} label={["Industry Focus", "Pilot Setup", "Results", "Access"][idx]} color="#ffffff" dark />
                     ))}
                   </div>
                 </div>
-              </>
-            )}
+              </Panel>
 
-            {page === "pilot" && (
-              <>
-                <Panel style={{ padding: 32, background: "linear-gradient(135deg, #0f172a 0%, #13293d 58%, #0f4c81 100%)", borderColor: "#0f172a" }}>
-                  <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 999, background: "rgba(255,255,255,0.10)", color: "#dbeafe", fontSize: 12, fontWeight: 800 }}>
-                    <Building2 size={14} />
-                    {t.pilot.heroEyebrow}
-                  </div>
-                  <h1 style={{ margin: "18px 0 0", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.08, fontWeight: 950, color: "#fff", maxWidth: 880 }}>
-                    {t.pilot.heroTitle}
-                  </h1>
-                  <p style={{ margin: "18px 0 0", maxWidth: 920, fontSize: 18, lineHeight: 1.9, color: "#e2e8f0", fontWeight: 500 }}>
-                    {t.pilot.heroSubtitle}
-                  </p>
-                </Panel>
-
-                <div className="grid-main">
-                  <div style={{ display: "grid", gap: 24 }}>
-                    <Panel style={{ padding: 28 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                        <Boxes color="#0f4c81" />
-                        <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{t.pilot.cabinetsTitle}</div>
-                      </div>
-
-                      <div className="grid-cabinets" style={{ marginTop: 22 }}>
-                        {cabinets.map((cabinet) => (
-                          <button
-                            key={cabinet.id}
-                            onClick={() => setSelectedCabinet(cabinet.id)}
-                            style={{
-                              textAlign: "left",
-                              padding: 20,
-                              borderRadius: 22,
-                              border: selectedCabinet === cabinet.id ? "2px solid #0f4c81" : "1px solid #d8e0e8",
-                              background: selectedCabinet === cabinet.id ? "#f8fbff" : "#ffffff",
-                              cursor: "pointer"
-                            }}
-                          >
-                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                              <div style={{ fontSize: 18, fontWeight: 900, color: "#0f172a" }}>{cabinet.name}</div>
-                              <ChevronRight size={18} color="#64748b" />
-                            </div>
-                            <div style={{ marginTop: 12, fontSize: 12, color: "#64748b", fontWeight: 800 }}>{t.pilot.item}</div>
-                            <div style={{ marginTop: 4, fontSize: 15, fontWeight: 700, color: "#334155", lineHeight: 1.6 }}>{cabinet.item}</div>
-                            <div style={{ marginTop: 12, display: "grid", gap: 8 }}>
-                              <div style={{ fontSize: 13, color: "#475569" }}><strong>{t.pilot.mode}:</strong> {cabinet.mode}</div>
-                              <div style={{ fontSize: 13, color: "#475569" }}><strong>{t.pilot.target}:</strong> {cabinet.target}</div>
-                              <div style={{ fontSize: 13, color: "#475569" }}><strong>{t.pilot.status}:</strong> {cabinet.statusLabel}</div>
-                              <div style={{ fontSize: 13, color: "#475569" }}><strong>{t.pilot.risk}:</strong> {cabinet.riskLabel}</div>
-                            </div>
-                          </button>
-                        ))}
-                      </div>
-                    </Panel>
-
-                    <Panel style={{ padding: 28 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                        <ClipboardList color="#7c3aed" />
-                        <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{t.pilot.setupTitle}</div>
-                      </div>
-
-                      <div style={{ marginTop: 22, display: "grid", gap: 16 }}>
-                        <div>
-                          <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.batch}</label>
-                          <input className="field" defaultValue="BATCH-2026-IFP-001" />
-                        </div>
-                        <div>
-                          <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.qr}</label>
-                          <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 10 }}>
-                            <input className="field" defaultValue="KS-SALMON-LOT88921" />
-                            <button className="btn-dark" style={{ paddingInline: 18 }}>
-                              <ScanLine size={18} />
-                            </button>
-                          </div>
-                        </div>
-                        <div>
-                          <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.category}</label>
-                          <select className="field" value={category} onChange={(e) => setCategory(e.target.value)}>
-                            <option value="seafood">{t.pilot.categories.seafood}</option>
-                            <option value="produce">{t.pilot.categories.produce}</option>
-                            <option value="beef">{t.pilot.categories.beef}</option>
-                            <option value="other">{t.pilot.categories.other}</option>
-                          </select>
-                        </div>
-                        <div>
-                          <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.itemLabel}</label>
-                          <input className="field" readOnly value={lang === "zh" ? profile.zhName : profile.enName} style={{ background: "#f8fafc" }} />
-                        </div>
-                        <div>
-                          <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.packaging}</label>
-                          <input className="field" defaultValue={lang === "zh" ? "真空包裝" : "Vacuum Pack"} />
-                        </div>
-                        <div>
-                          <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.destination}</label>
-                          <input className="field" defaultValue="Taipei / Premium Retail" />
-                        </div>
-                        <button className="btn-dark" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-                          <Save size={16} />
-                          {t.pilot.save}
-                        </button>
-                      </div>
-                    </Panel>
-
-                    <Panel style={{ padding: 28 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                        <PackageOpen color="#0f766e" />
-                        <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{t.pilot.flowTitle}</div>
-                      </div>
-                      <div className="grid-steps" style={{ marginTop: 22 }}>
-                        {[t.pilot.s1, t.pilot.s2, t.pilot.s3, t.pilot.s4, t.pilot.s5].map((step, idx) => (
-                          <div key={step} style={{ padding: 18, borderRadius: 20, background: idx < 2 ? "#eff6ff" : "#f8fafc", border: "1px solid #d8e0e8" }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                              {idx < 2 ? <CheckCircle2 size={16} color="#0f4c81" /> : <CircleDashed size={16} color="#64748b" />}
-                              <span style={{ fontSize: 12, fontWeight: 800, color: "#64748b" }}>STEP {idx + 1}</span>
-                            </div>
-                            <div style={{ marginTop: 10, fontSize: 15, fontWeight: 800, color: "#0f172a", lineHeight: 1.5 }}>{step}</div>
-                          </div>
-                        ))}
-                      </div>
-                    </Panel>
-                  </div>
-
-                  <div style={{ display: "grid", gap: 24 }}>
-                    <Panel style={{ padding: 28 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                        <Bot color="#0f172a" />
-                        <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{t.pilot.aiTitle}</div>
-                      </div>
-
-                      <div className="grid-metrics" style={{ marginTop: 22 }}>
-                        <MetricCard label={t.pilot.estimatedIFP} value={profile.ifp} icon={<Snowflake size={18} color="#0f4c81" />} />
-                        <MetricCard label={t.pilot.recommendedMode} value={profile.mode} icon={<ShieldAlert size={18} color="#0f766e" />} />
-                        <MetricCard label={t.pilot.recommendedTemp} value={profile.temp} icon={<Thermometer size={18} color="#0f4c81" />} />
-                        <MetricCard label={t.pilot.recommendedHumidity} value={profile.humidity} icon={<Droplets size={18} color="#0f766e" />} />
-                        <MetricCard label={t.pilot.iceRatio} value={profile.iceRatio} icon={<Snowflake size={18} color="#166534" />} />
-                        <MetricCard label={t.pilot.pilotDays} value={profile.pilotDays} icon={<ClipboardList size={18} color="#92400e" />} />
-                      </div>
-
-                      <div style={{ marginTop: 18, padding: 18, borderRadius: 22, background: "#f8fafc", border: "1px solid #e2e8f0" }}>
-                        <div style={{ fontSize: 12, fontWeight: 800, color: "#64748b" }}>{t.pilot.summary}</div>
-                        <div style={{ marginTop: 10, fontSize: 15, lineHeight: 1.9, color: "#334155", fontWeight: 600 }}>
-                          {lang === "zh" ? profile.summaryZh : profile.summaryEn}
-                        </div>
-                      </div>
-                    </Panel>
-
-                    <Panel style={{ padding: 28, background: "linear-gradient(180deg, #0f172a 0%, #111827 100%)", borderColor: "#0f172a" }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                        <div>
-                          <div style={{ fontSize: 12, color: "#94a3b8", fontWeight: 800 }}>{t.pilot.clusterTitle}</div>
-                          <div style={{ marginTop: 10, fontSize: 30, fontWeight: 900, color: "#ffffff" }}>{selectedCabinetObj.name}</div>
-                        </div>
-                        <Boxes color="#93c5fd" />
-                      </div>
-
-                      <div style={{ marginTop: 18 }}>
-                        <div style={{ fontSize: 16, fontWeight: 800, color: "#ffffff" }}>{selectedCabinetObj.item}</div>
-                      </div>
-
-                      <div className="grid-metrics" style={{ marginTop: 16 }}>
-                        <MetricCard label={t.pilot.mode} value={selectedCabinetObj.mode} dark />
-                        <MetricCard label={t.pilot.target} value={selectedCabinetObj.target} dark />
-                        <MetricCard label={t.pilot.status} value={selectedCabinetObj.statusLabel} icon={<Wifi size={16} color="#86efac" />} dark />
-                        <MetricCard label={t.pilot.risk} value={selectedCabinetObj.riskLabel} dark />
-                      </div>
-
-                      <div style={{ marginTop: 18, padding: 16, borderRadius: 18, background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.22)" }}>
-                        <div style={{ display: "flex", gap: 10, alignItems: "flex-start", color: "#fde68a", fontSize: 14, lineHeight: 1.8, fontWeight: 700 }}>
-                          <AlertTriangle size={16} style={{ marginTop: 4 }} />
-                          {lang === "zh"
-                            ? "多條件試點請以不同 Cabinet 分開配置，避免誤認單台四門設備具有四個獨立溫區。"
-                            : "Use separate cabinets for different pilot conditions. Do not assume that one 4-door cabinet provides four independent temperature zones."}
-                        </div>
-                      </div>
-                    </Panel>
+              <Panel style={{ padding: 28 }}>
+                <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{t.brandEn}</div>
+                <div style={{ marginTop: 12, fontSize: 16, lineHeight: 1.9, color: "#475569" }}>{translations.en.subtitle}</div>
+                <div style={{ marginTop: 18, padding: 18, borderRadius: 22, background: "#f8fafc", border: "1px solid #e2e8f0" }}>
+                  <div style={{ fontSize: 14, fontWeight: 800, color: "#0f172a" }}>{lang === "zh" ? "適用場景" : "Use Cases"}</div>
+                  <div style={{ marginTop: 8, fontSize: 15, lineHeight: 1.85, color: "#475569" }}>
+                    {lang === "zh"
+                      ? "海鮮加工與盒裝零售、蔬果檢測與流通、牛肉熟成與嫩化、高端通路與跨國試點專案。"
+                      : "Seafood processing and retail, produce inspection and distribution, beef aging and tenderization, premium channels, and cross-border pilot programs."}
                   </div>
                 </div>
-              </>
-            )}
-
-            {page === "evidence" && (
-              <>
-                <div className="grid-hero">
-                  <Panel style={{ padding: 32, background: "linear-gradient(135deg, #0f172a 0%, #13293d 58%, #0f4c81 100%)", borderColor: "#0f172a" }}>
-                    <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 999, background: "rgba(255,255,255,0.10)", color: "#dbeafe", fontSize: 12, fontWeight: 800 }}>
-                      <FlaskConical size={14} />
-                      {t.evidence.heroEyebrow}
+                <div style={{ marginTop: 16, display: "grid", gap: 14 }}>
+                  {[
+                    lang === "zh" ? ["延長貨架期", "以 IFP 與 AI 邏輯提升保存穩定度與 shelf life。"] : ["Longer Shelf Life", "Use IFP and AI logic to improve preservation stability and shelf life."],
+                    lang === "zh" ? ["降低報廢", "結合批次、品質與通路資訊，降低損耗與錯誤出貨風險。"] : ["Lower Waste", "Reduce shrink and shipment risk by connecting batches, quality signals, and channel data."],
+                    lang === "zh" ? ["提升價值", "把熟成、保鮮與高端包裝條件轉化成可定價的商業結果。"] : ["Higher Value", "Turn aging, preservation, and premium packaging conditions into priceable outcomes."]
+                  ].map(([title, text]) => (
+                    <div key={title} style={{ borderRadius: 20, border: "1px solid #e2e8f0", padding: 16, background: "#ffffff" }}>
+                      <div style={{ fontSize: 15, fontWeight: 800, color: "#0f172a" }}>{title}</div>
+                      <div style={{ marginTop: 6, fontSize: 14, lineHeight: 1.8, color: "#475569" }}>{text}</div>
                     </div>
-                    <h1 style={{ margin: "18px 0 0", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.08, fontWeight: 950, color: "#fff", maxWidth: 860 }}>
-                      {t.evidence.heroTitle}
-                    </h1>
-                    <p style={{ margin: "18px 0 0", maxWidth: 920, fontSize: 18, lineHeight: 1.9, color: "#e2e8f0", fontWeight: 500 }}>
-                      {t.evidence.heroSubtitle}
-                    </p>
-                  </Panel>
-
-                  <Panel style={{ padding: 28 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <BarChart3 color="#0f4c81" />
-                      <div style={{ fontSize: 28, fontWeight: 900, color: "#0f172a" }}>{t.evidence.metricsTitle}</div>
-                    </div>
-                    <div className="grid-metrics" style={{ marginTop: 20 }}>
-                      <ImpactCard value="49" label={t.evidence.m1} color="#0f4c81" />
-                      <ImpactCard value="35–49" label={t.evidence.m2} color="#0f766e" />
-                      <ImpactCard value="20–30%" label={t.evidence.m3} color="#166534" />
-                      <ImpactCard value="15%" label={t.evidence.m4} color="#92400e" />
-                      <ImpactCard value="$20–22/lb" label={t.evidence.m5} color="#6d28d9" />
-                      <ImpactCard value="±0.3°C" label={t.evidence.m6} color="#0f172a" />
-                    </div>
-                  </Panel>
+                  ))}
                 </div>
+              </Panel>
+            </section>
 
-                <div>
-                  <SectionHeading title={t.evidence.title} subtitle={t.evidence.subtitle} />
-                  <div className="grid-3">
-                    <Panel style={{ padding: 28 }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                        <Beef color="#92400e" size={26} />
-                        <div style={{ padding: "8px 12px", borderRadius: 999, background: "#fff7ed", border: "1px solid #fed7aa", color: "#9a3412", fontSize: 12, fontWeight: 800 }}>Beef Retail</div>
-                      </div>
-                      <div style={{ marginTop: 18, fontSize: 24, fontWeight: 900, lineHeight: 1.25, color: "#0f172a" }}>{t.evidence.beefTitle}</div>
-                      <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.9, color: "#334155", fontWeight: 500 }}>{t.evidence.beefDesc}</div>
-                      <div style={{ marginTop: 18, fontSize: 14, fontWeight: 800, color: "#0f4c81" }}>-1.9°C ±0.3°C / ±5% RH / Day 35–49</div>
-                    </Panel>
-
-                    <Panel style={{ padding: 28 }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                        <Fish color="#0f766e" size={26} />
-                        <div style={{ padding: "8px 12px", borderRadius: 999, background: "#ecfeff", border: "1px solid #a5f3fc", color: "#155e75", fontSize: 12, fontWeight: 800 }}>Seafood 4.0</div>
-                      </div>
-                      <div style={{ marginTop: 18, fontSize: 24, fontWeight: 900, lineHeight: 1.25, color: "#0f172a" }}>{t.evidence.seafoodTitle}</div>
-                      <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.9, color: "#334155", fontWeight: 500 }}>{t.evidence.seafoodDesc}</div>
-                      <div style={{ marginTop: 18, fontSize: 14, fontWeight: 800, color: "#0f766e" }}>Shelf life +20–30% / Waste down up to 15%</div>
-                    </Panel>
-
-                    <Panel style={{ padding: 28 }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                        <Thermometer color="#166534" size={26} />
-                        <div style={{ padding: "8px 12px", borderRadius: 999, background: "#f0fdf4", border: "1px solid #bbf7d0", color: "#166534", fontSize: 12, fontWeight: 800 }}>IFP Logic</div>
-                      </div>
-                      <div style={{ marginTop: 18, fontSize: 24, fontWeight: 900, lineHeight: 1.25, color: "#0f172a" }}>{t.evidence.ifpTitle}</div>
-                      <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.9, color: "#334155", fontWeight: 500 }}>{t.evidence.ifpDesc}</div>
-                      <div style={{ marginTop: 18, fontSize: 14, fontWeight: 800, color: "#166534" }}>Category-based / Cabinet-level / Precision control</div>
-                    </Panel>
-                  </div>
-                </div>
-
-                <div className="grid-2">
-                  <Panel style={{ padding: 28 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <Bot color="#0f172a" />
-                      <div style={{ fontSize: 28, fontWeight: 900, color: "#0f172a" }}>{t.evidence.reportTitle}</div>
+            <section id="solutions" className="anchor">
+              <SectionHeading title={t.solutionsTitle} subtitle={t.solutionsSubtitle} />
+              <div className="grid-3">
+                {solutionCards.map((card) => (
+                  <Panel key={card.title} style={{ padding: 28 }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      <div style={{ width: 14, height: 14, borderRadius: 999, background: "#0f4c81" }} />
+                      <ChevronRight color="#64748b" size={18} />
                     </div>
-                    <div style={{ marginTop: 10, fontSize: 16, lineHeight: 1.85, color: "#475569" }}>{t.evidence.reportSubtitle}</div>
-
+                    <div style={{ marginTop: 18, fontSize: 28, fontWeight: 900, lineHeight: 1.22, color: "#0f172a" }}>{card.title}</div>
+                    <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.95, color: "#334155", fontWeight: 500 }}>{card.desc}</div>
+                    <div style={{ marginTop: 18, display: "flex", flexWrap: "wrap", gap: 10 }}>
+                      {card.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+                    </div>
                     <div style={{ marginTop: 20 }}>
-                      <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.evidence.reportMode}</label>
-                      <select className="field" value={reportMode} onChange={(e) => setReportMode(e.target.value)}>
-                        <option value="summary">{t.evidence.summaryMode}</option>
-                        <option value="client">{t.evidence.clientMode}</option>
-                        <option value="rd">{t.evidence.rdMode}</option>
-                      </select>
+                      <a href={card.href} className="btn-dark" style={{ width: "auto", gap: 8 }}>
+                        {card.cta}<ArrowRight size={16} />
+                      </a>
+                    </div>
+                  </Panel>
+                ))}
+              </div>
+            </section>
+
+            <section id="produce-ai-bridge" className="anchor">
+              <ProgramSection data={t.produce} theme="produce" />
+            </section>
+
+            <section id="seafood-4" className="anchor">
+              <ProgramSection data={t.seafood} theme="seafood" />
+            </section>
+
+            <section id="beef-aging" className="anchor">
+              <ProgramSection data={t.beef} theme="beef" />
+            </section>
+
+            <section id="pilot-deployment" className="anchor">
+              <Panel style={{ padding: 32, background: "linear-gradient(135deg,#0f172a 0%,#13293d 58%,#0f4c81 100%)", borderColor: "#0f172a" }}>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 999, background: "rgba(255,255,255,0.10)", color: "#dbeafe", fontSize: 12, fontWeight: 800 }}>
+                  <Building2 size={14} />Multi-Cabinet Pilot Center
+                </div>
+                <h1 style={{ margin: "18px 0 0", fontSize: "clamp(32px,4vw,52px)", lineHeight: 1.08, fontWeight: 950, color: "#fff", maxWidth: 880 }}>
+                  {t.pilot.title}
+                </h1>
+                <p style={{ margin: "18px 0 0", maxWidth: 920, fontSize: 18, lineHeight: 1.9, color: "#e2e8f0", fontWeight: 500 }}>
+                  {t.pilot.subtitle}
+                </p>
+              </Panel>
+
+              <div className="grid-main" style={{ marginTop: 24 }}>
+                <div style={{ display: "grid", gap: 24 }}>
+                  <Panel style={{ padding: 28 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                      <Boxes color="#0f4c81" />
+                      <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{t.pilot.cabinetsTitle}</div>
                     </div>
 
-                    <button className="btn-dark" style={{ width: "100%", marginTop: 16 }} onClick={generateReport}>
-                      {t.evidence.generate}
-                    </button>
-
-                    <div style={{
-                      marginTop: 18,
-                      minHeight: 280,
-                      borderRadius: 22,
-                      background: "linear-gradient(180deg, #0f172a 0%, #111827 100%)",
-                      border: "1px solid #0f172a",
-                      padding: 20,
-                      color: "#e5eef8",
-                      fontSize: 15,
-                      lineHeight: 1.9,
-                      whiteSpace: "pre-wrap"
-                    }}>
-                      {reportText || t.evidence.placeholder}
+                    <div className="grid-cabinets" style={{ marginTop: 22 }}>
+                      {cabinets.map((cabinet) => (
+                        <button
+                          key={cabinet.id}
+                          onClick={() => setSelectedCabinet(cabinet.id)}
+                          style={{
+                            textAlign: "left",
+                            padding: 20,
+                            borderRadius: 22,
+                            border: selectedCabinet === cabinet.id ? "2px solid #0f4c81" : "1px solid #d8e0e8",
+                            background: selectedCabinet === cabinet.id ? "#f8fbff" : "#ffffff",
+                            cursor: "pointer"
+                          }}
+                        >
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                            <div style={{ fontSize: 18, fontWeight: 900, color: "#0f172a" }}>{cabinet.name}</div>
+                            <ChevronRight size={18} color="#64748b" />
+                          </div>
+                          <div style={{ marginTop: 12, fontSize: 12, color: "#64748b", fontWeight: 800 }}>{t.pilot.labels.item}</div>
+                          <div style={{ marginTop: 4, fontSize: 15, fontWeight: 700, color: "#334155", lineHeight: 1.6 }}>{cabinet.item}</div>
+                          <div style={{ marginTop: 12, display: "grid", gap: 8 }}>
+                            <div style={{ fontSize: 13, color: "#475569" }}><strong>{t.pilot.labels.mode}:</strong> {cabinet.mode}</div>
+                            <div style={{ fontSize: 13, color: "#475569" }}><strong>{t.pilot.labels.target}:</strong> {cabinet.target}</div>
+                            <div style={{ fontSize: 13, color: "#475569" }}><strong>{t.pilot.labels.status}:</strong> {cabinet.statusLabel}</div>
+                            <div style={{ fontSize: 13, color: "#475569" }}><strong>{t.pilot.labels.risk}:</strong> {cabinet.riskLabel}</div>
+                          </div>
+                        </button>
+                      ))}
                     </div>
                   </Panel>
 
                   <Panel style={{ padding: 28 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <FileText color="#6d28d9" />
-                      <div style={{ fontSize: 28, fontWeight: 900, color: "#0f172a" }}>
-                        {lang === "zh" ? "頁面結論" : "Page Conclusion"}
-                      </div>
+                      <ClipboardList color="#7c3aed" />
+                      <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>Batch Setup</div>
                     </div>
-                    <div style={{ marginTop: 16, display: "grid", gap: 12 }}>
-                      {[
-                        lang === "zh"
-                          ? "平台正式定名為「慶聲 AI 試點平台 / King Son AI PilotHub」。"
-                          : "The platform is formally named 慶聲 AI 試點平台 / King Son AI PilotHub.",
-                        lang === "zh"
-                          ? "試點邏輯已修正為 Multi-Cabinet Pilot Cluster，避免對四門玻璃設備能力產生誤解。"
-                          : "The pilot logic is corrected to a Multi-Cabinet Pilot Cluster, avoiding misunderstanding of the 4-door glass cabinet capability.",
-                        lang === "zh"
-                          ? "目前這版已可用於內部討論、客戶展示與後續研發規格對接。"
-                          : "This version is ready for internal discussion, customer-facing demos, and R&D specification alignment."
-                      ].map((line, idx) => (
-                        <div key={idx} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 15, lineHeight: 1.85, color: "#334155", fontWeight: 600 }}>
-                          <CheckCircle2 size={16} color="#166534" style={{ marginTop: 4 }} />
-                          {line}
+
+                    <div style={{ marginTop: 22, display: "grid", gap: 16 }}>
+                      <div>
+                        <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.labels.batch}</label>
+                        <input className="field" defaultValue="BATCH-2026-IFP-001" />
+                      </div>
+                      <div>
+                        <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.labels.qr}</label>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 10 }}>
+                          <input className="field" defaultValue="KS-SALMON-LOT88921" />
+                          <button className="btn-dark" style={{ paddingInline: 18 }}>
+                            <ScanLine size={18} />
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.labels.category}</label>
+                        <select className="field" value={category} onChange={(e) => setCategory(e.target.value)}>
+                          <option value="seafood">{t.pilot.categories.seafood}</option>
+                          <option value="produce">{t.pilot.categories.produce}</option>
+                          <option value="beef">{t.pilot.categories.beef}</option>
+                          <option value="other">{t.pilot.categories.other}</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.labels.itemLabel}</label>
+                        <input className="field" readOnly value={lang === "zh" ? profile.zhName : profile.enName} style={{ background: "#f8fafc" }} />
+                      </div>
+                      <div>
+                        <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.labels.packaging}</label>
+                        <input className="field" defaultValue={lang === "zh" ? "真空包裝" : "Vacuum Pack"} />
+                      </div>
+                      <div>
+                        <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{t.pilot.labels.destination}</label>
+                        <input className="field" defaultValue="Taipei / Premium Retail" />
+                      </div>
+                      <button className="btn-dark" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+                        <Save size={16} />{t.pilot.labels.save}
+                      </button>
+                    </div>
+                  </Panel>
+
+                  <Panel style={{ padding: 28 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                      <Boxes color="#0f766e" />
+                      <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>{t.pilot.flowTitle}</div>
+                    </div>
+                    <div className="grid-steps" style={{ marginTop: 22 }}>
+                      {t.pilot.flow.map((step, idx) => (
+                        <div key={step} style={{ padding: 18, borderRadius: 20, background: idx < 2 ? "#eff6ff" : "#f8fafc", border: "1px solid #d8e0e8" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                            {idx < 2 ? <CheckCircle2 size={16} color="#0f4c81" /> : <CircleDashed size={16} color="#64748b" />}
+                            <span style={{ fontSize: 12, fontWeight: 800, color: "#64748b" }}>STEP {idx + 1}</span>
+                          </div>
+                          <div style={{ marginTop: 10, fontSize: 15, fontWeight: 800, color: "#0f172a", lineHeight: 1.5 }}>{step}</div>
                         </div>
                       ))}
                     </div>
                   </Panel>
                 </div>
-              </>
-            )}
+
+                <div style={{ display: "grid", gap: 24 }}>
+                  <Panel style={{ padding: 28 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                      <Bot color="#0f172a" />
+                      <div style={{ fontSize: 30, fontWeight: 900, color: "#0f172a" }}>AI Recommendation</div>
+                    </div>
+
+                    <div className="grid-metrics" style={{ marginTop: 22 }}>
+                      <MetricCard label={t.pilot.labels.estimatedIFP} value={profile.ifp} icon={<Snowflake size={18} color="#0f4c81" />} />
+                      <MetricCard label={t.pilot.labels.recommendedMode} value={profile.mode} icon={<ShieldAlert size={18} color="#0f766e" />} />
+                      <MetricCard label={t.pilot.labels.recommendedTemp} value={profile.temp} icon={<Thermometer size={18} color="#0f4c81" />} />
+                      <MetricCard label={t.pilot.labels.recommendedHumidity} value={profile.humidity} icon={<Droplets size={18} color="#0f766e" />} />
+                      <MetricCard label={t.pilot.labels.iceRatio} value={profile.iceRatio} icon={<Snowflake size={18} color="#166534" />} />
+                      <MetricCard label={t.pilot.labels.pilotDays} value={profile.pilotDays} icon={<ClipboardList size={18} color="#92400e" />} />
+                    </div>
+
+                    <div style={{ marginTop: 18, padding: 18, borderRadius: 22, background: "#f8fafc", border: "1px solid #e2e8f0" }}>
+                      <div style={{ fontSize: 12, fontWeight: 800, color: "#64748b" }}>{t.pilot.labels.summary}</div>
+                      <div style={{ marginTop: 10, fontSize: 15, lineHeight: 1.9, color: "#334155", fontWeight: 600 }}>
+                        {lang === "zh" ? profile.summaryZh : profile.summaryEn}
+                      </div>
+                    </div>
+                  </Panel>
+
+                  <Panel style={{ padding: 28, background: "linear-gradient(180deg,#0f172a 0%,#111827 100%)", borderColor: "#0f172a" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      <div>
+                        <div style={{ fontSize: 12, color: "#94a3b8", fontWeight: 800 }}>{t.pilot.context}</div>
+                        <div style={{ marginTop: 10, fontSize: 30, fontWeight: 900, color: "#fff" }}>{selectedCabinetObj.name}</div>
+                      </div>
+                      <Boxes color="#93c5fd" />
+                    </div>
+                    <div style={{ marginTop: 18, fontSize: 16, fontWeight: 800, color: "#fff" }}>{selectedCabinetObj.item}</div>
+                    <div className="grid-metrics" style={{ marginTop: 16 }}>
+                      <MetricCard label={t.pilot.labels.mode} value={selectedCabinetObj.mode} dark />
+                      <MetricCard label={t.pilot.labels.target} value={selectedCabinetObj.target} dark />
+                      <MetricCard label={t.pilot.labels.status} value={selectedCabinetObj.statusLabel} icon={<Wifi size={16} color="#86efac" />} dark />
+                      <MetricCard label={t.pilot.labels.risk} value={selectedCabinetObj.riskLabel} dark />
+                    </div>
+                    <div style={{ marginTop: 18, padding: 16, borderRadius: 18, background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.22)" }}>
+                      <div style={{ display: "flex", gap: 10, alignItems: "flex-start", color: "#fde68a", fontSize: 14, lineHeight: 1.8, fontWeight: 700 }}>
+                        <AlertTriangle size={16} style={{ marginTop: 4 }} />
+                        {lang === "zh"
+                          ? "多條件試點請以不同 Cabinet 分開配置，避免誤認單台四門設備具有四個獨立溫區。"
+                          : "Use separate cabinets for different pilot conditions. Do not assume that one 4-door cabinet provides four independent temperature zones."}
+                      </div>
+                    </div>
+                  </Panel>
+                </div>
+              </div>
+            </section>
+
+            <section id="evidence-reports" className="anchor">
+              <div className="grid-hero">
+                <Panel style={{ padding: 32, background: "linear-gradient(135deg,#0f172a 0%,#13293d 58%,#0f4c81 100%)", borderColor: "#0f172a" }}>
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 999, background: "rgba(255,255,255,0.10)", color: "#dbeafe", fontSize: 12, fontWeight: 800 }}>
+                    <FlaskConical size={14} />Evidence & AI Reports
+                  </div>
+                  <h1 style={{ margin: "18px 0 0", fontSize: "clamp(32px,4vw,52px)", lineHeight: 1.08, fontWeight: 950, color: "#fff", maxWidth: 860 }}>
+                    {t.evidence.title}
+                  </h1>
+                  <p style={{ margin: "18px 0 0", maxWidth: 920, fontSize: 18, lineHeight: 1.9, color: "#e2e8f0", fontWeight: 500 }}>
+                    {t.evidence.subtitle}
+                  </p>
+                </Panel>
+
+                <Panel style={{ padding: 28 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                    <BarChart3 color="#0f4c81" />
+                    <div style={{ fontSize: 28, fontWeight: 900, color: "#0f172a" }}>{t.evidence.impactTitle}</div>
+                  </div>
+                  <div className="grid-metrics" style={{ marginTop: 20 }}>
+                    <ImpactCard value="49" label={t.evidence.impact[0]} color="#0f4c81" />
+                    <ImpactCard value="35–49" label={t.evidence.impact[1]} color="#0f766e" />
+                    <ImpactCard value="20–30%" label={t.evidence.impact[2]} color="#166534" />
+                    <ImpactCard value="15%" label={t.evidence.impact[3]} color="#92400e" />
+                    <ImpactCard value="$20–22/lb" label={t.evidence.impact[4]} color="#6d28d9" />
+                    <ImpactCard value="±0.3°C" label={t.evidence.impact[5]} color="#0f172a" />
+                  </div>
+                </Panel>
+              </div>
+
+              <section style={{ marginTop: 24 }}>
+                <SectionHeading title={t.evidence.title} subtitle={t.evidence.subtitle} />
+                <div className="grid-3">
+                  {t.evidence.cards.map(([title, desc, metric], idx) => (
+                    <Panel key={title} style={{ padding: 28 }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                        {[<Beef color="#92400e" size={26} />, <Fish color="#0f766e" size={26} />, <Thermometer color="#166534" size={26} />][idx]}
+                        <div style={{ padding: "8px 12px", borderRadius: 999, background: "#f8fafc", border: "1px solid #e2e8f0", color: "#334155", fontSize: 12, fontWeight: 800 }}>{metric}</div>
+                      </div>
+                      <div style={{ marginTop: 18, fontSize: 24, fontWeight: 900, lineHeight: 1.25, color: "#0f172a" }}>{title}</div>
+                      <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.9, color: "#334155", fontWeight: 500 }}>{desc}</div>
+                    </Panel>
+                  ))}
+                </div>
+              </section>
+
+              <div className="grid-2" style={{ marginTop: 24 }}>
+                <Panel style={{ padding: 28 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                    <Bot color="#0f172a" />
+                    <div style={{ fontSize: 28, fontWeight: 900, color: "#0f172a" }}>{t.evidence.reportTitle}</div>
+                  </div>
+                  <div style={{ marginTop: 10, fontSize: 16, lineHeight: 1.85, color: "#475569" }}>{t.evidence.reportSubtitle}</div>
+
+                  <div style={{ marginTop: 20 }}>
+                    <label style={{ display: "block", marginBottom: 10, fontSize: 14, fontWeight: 800, color: "#334155" }}>{lang === "zh" ? "輸出模式" : "Output Mode"}</label>
+                    <select className="field" value={reportMode} onChange={(e) => setReportMode(e.target.value)}>
+                      <option value="summary">{t.evidence.modes.summary}</option>
+                      <option value="client">{t.evidence.modes.client}</option>
+                      <option value="rd">{t.evidence.modes.rd}</option>
+                    </select>
+                  </div>
+
+                  <button className="btn-dark" style={{ width: "100%", marginTop: 16 }} onClick={generateReport}>
+                    {t.evidence.button}
+                  </button>
+
+                  <div style={{
+                    marginTop: 18,
+                    minHeight: 280,
+                    borderRadius: 22,
+                    background: "linear-gradient(180deg,#0f172a 0%,#111827 100%)",
+                    border: "1px solid #0f172a",
+                    padding: 20,
+                    color: "#e5eef8",
+                    fontSize: 15,
+                    lineHeight: 1.9,
+                    whiteSpace: "pre-wrap"
+                  }}>
+                    {reportText || t.evidence.placeholder}
+                  </div>
+                </Panel>
+
+                <Panel style={{ padding: 28 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                    <FileText color="#6d28d9" />
+                    <div style={{ fontSize: 28, fontWeight: 900, color: "#0f172a" }}>{t.evidence.forTitle}</div>
+                  </div>
+                  <div style={{ marginTop: 16, display: "grid", gap: 12 }}>
+                    {t.evidence.forItems.map((item) => (
+                      <div key={item} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 15, lineHeight: 1.85, color: "#334155", fontWeight: 600 }}>
+                        <CheckCircle2 size={16} color="#166534" style={{ marginTop: 4 }} />
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                </Panel>
+              </div>
+            </section>
           </div>
         </div>
       );
